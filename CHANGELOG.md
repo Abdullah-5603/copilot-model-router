@@ -8,6 +8,11 @@ All notable changes to the model-router extension are documented here.
 This file is updated automatically by `release.yml` after every GitHub
 release, so its entries mirror the published release notes.
 
+## [1.0.103] - 2026-12-05
+
+- ci: run test suite on refresh-data PRs before merge (#311) ([#316](https://github.com/svg153/copilot-model-router/pull/316))
+- perf(server): add startup profiling and lazy-load renderer ([#319](https://github.com/svg153/copilot-model-router/pull/319))
+
 ## [1.0.102] - 2026-12-05
 
 - feat(enrichment): retry catalog fetches with exponential backoff (#307) ([#315](https://github.com/svg153/copilot-model-router/pull/315))
