@@ -8,6 +8,12 @@ All notable changes to the model-router extension are documented here.
 This file is updated automatically by `release.yml` after every GitHub
 release, so its entries mirror the published release notes.
 
+## [1.0.71] - 2026-12-05
+
+- refactor(core): remove dead code and eslint-disable from defaultRoutingFor (#217) ([#225](https://github.com/svg153/copilot-model-router/pull/225))
+- security(enrichment): verificar SHA del manifest de snapshot en runtime (#218) ([#227](https://github.com/svg153/copilot-model-router/pull/227))
+- fix(undo): re-check mutation epoch before committing undo-depth cache (#215) ([#228](https://github.com/svg153/copilot-model-router/pull/228))
+
 ## [1.0.70] - 2026-12-05
 
 - docs: threat model of the loopback server token (ES/EN) ([#229](https://github.com/svg153/copilot-model-router/pull/229))
