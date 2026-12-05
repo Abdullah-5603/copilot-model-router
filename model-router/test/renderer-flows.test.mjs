@@ -969,6 +969,7 @@ function mountSseClient() {
             addEventListener: (type, fn) => { state.listeners[type] = fn; },
         },
         // Globals que lee el bloque SSE: inertes para estos tests.
+        ROUTER_TOKEN: "test-token", // requerido por sseUrl() desde #197
         dirty: false,
         state: null,
         savedRouting: null,
