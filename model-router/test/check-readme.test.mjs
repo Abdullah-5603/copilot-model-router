@@ -48,7 +48,17 @@ test('checkReadme flags drift in derived references outside the block', () => {
 });
 
 test('applyCountsBlock regenerates the current block idempotently', () => {
-  assert.equal(applyCountsBlock(readme, counts), readme);
+  // applyCountsBlock normalizes CRLF to LF (Windows checkouts), so compare
+  // against the LF-normalized README; a no-op on LF checkouts.
+  assert.equal(applyCountsBlock(readme, counts), readme.replace(/\r\n/g, '\n'));
+});
+
+test('checkReadme tolerates CRLF line endings (Windows checkouts)', () => {
+  // Normalize first: on Windows checkouts the README may already contain CRLF,
+  // and a bare \n→\r\n replace would produce \r\r\n.
+  const crlf = readme.replace(/\r\n/g, '\n').replace(/\n/g, '\r\n');
+  assert.ok(crlf.includes('\r\n'), 'fixture must contain CRLF');
+  assert.deepEqual(checkReadme(crlf, counts), []);
 });
 
 test('readCounts rejects data without integer meta.counts', () => {

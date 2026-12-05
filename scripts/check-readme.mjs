@@ -15,6 +15,12 @@ const MARKER_END   = '<!-- model-counts:end -->';
 
 const COUNT_KEYS = ['models', 'withVendor', 'withCost', 'withBenchmarks', 'withSpeed'];
 
+// Git on Windows may check files out with CRLF; the managed block is generated
+// with LF. Normalize line endings before comparing so the check is portable.
+function normalizeEol(text) {
+  return text.replace(/\r\n/g, '\n');
+}
+
 // ── Public helpers ──────────────────────────────────────────────────────────
 
 export function readCounts(dataPath = DATA_PATH) {
@@ -52,6 +58,7 @@ export function buildCountsBlock(counts) {
  * If markers are absent, throws.
  */
 export function applyCountsBlock(readme, counts) {
+  readme = normalizeEol(readme);
   const startIdx = readme.indexOf(MARKER_START);
   const endIdx   = readme.indexOf(MARKER_END);
   if (startIdx === -1 || endIdx === -1 || endIdx < startIdx) {
@@ -68,6 +75,7 @@ export function applyCountsBlock(readme, counts) {
  * Check: returns an array of problem descriptions.
  */
 export function checkReadme(readme, counts) {
+  readme = normalizeEol(readme);
   const problems = [];
 
   // 1. Compare managed block
