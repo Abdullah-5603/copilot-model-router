@@ -8,6 +8,10 @@ All notable changes to the model-router extension are documented here.
 This file is updated automatically by `release.yml` after every GitHub
 release, so its entries mirror the published release notes.
 
+## [1.0.86] - 2026-12-05
+
+- feat(tests): controlled goldens regeneration script (issue #261) ([#269](https://github.com/svg153/copilot-model-router/pull/269))
+
 ## [1.0.85] - 2026-12-05
 
 - test(e2e): ampliar cobertura guardar/aplicar/undo/pins/412/catálogo (#264) ([#268](https://github.com/svg153/copilot-model-router/pull/268))
