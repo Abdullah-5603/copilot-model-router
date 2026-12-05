@@ -80,6 +80,11 @@ por fichero) y se administran desde la pestaña **Routers** del canvas.
   con «No hay una versión anterior de los routers que deshacer» en lugar de un éxito
   vacío; si lo que sobran son snapshots que ya coinciden con el estado actual, el aviso
   es «No hay cambios que deshacer».
+  La búsqueda del snapshot anterior usa un *backoff*
+  con tope de 50 iteraciones y 5 ms entre intentos, lo que acota la latencia máxima en
+  ≈6.1 segundos en el peor caso (issue #237; cota exacta 6125 ms, issue #246). La
+  profundidad del *undo stack* se cachea
+  para evitar reescaneos del directorio en cada lectura (issue #196).
   Hay control de concurrencia: si los routers
   cambiaron desde la revisión que conocías, el guardado se rechaza con un 412 en vez
   de pisar el cambio ajeno. Ojo con el alcance: la serialización de escrituras es
@@ -394,6 +399,10 @@ descarta y se usa la copia cacheada local. No hay un SHA fijado estático en el 
 obsoleta cada refresh—: la referencia es siempre el manifiesto que sirve el propio flujo de
 refresh. `loadEnrichment` expone el resultado en `integrity` (`"verified"`, `"fallback"` o
 `null`). El manifiesto sigue sirviendo, además, para auditar el origen del contenido.
+
+Se puede usar el SHA del manifiesto como clave de caché (issue #241): cada vez que el SHA
+cambia, la caché se invalida automáticamente, evitando servir datos obsoletos cuando la
+instantánea se regenera.
 
 ### Filtro por fabricante y selección de modelos
 
@@ -919,6 +928,15 @@ Sus protecciones:
   immediately). Cleanup is guaranteed on `req.on("close")`, response `error` and
   server close: the slot is released and the interval cancelled, with no socket or
   timer leaks.
+- **Desistencia de reconexión y sincronización del banner (issues #214/#236)**: el
+  renderer desiste de reconectar tras rechazos repetidos de token obsoleto (issue #214),
+  evitando bucles infinitos de reconexión fallidas. Cuando el servidor cambia de estado
+  y los streams SSE quedan obsoletos, el renderer sincroniza el banner de estado con el
+  DOM real (issue #236), evitando duplicados o textos desactualizados.
+  EN: the renderer gives up reconnecting after repeated rejections of stale tokens
+  (issue #214), avoiding infinite failed-reconnect loops. When the server changes state
+  and SSE streams go stale, the renderer syncs the status banner with the real DOM
+  (issue #236), preventing duplicates or outdated text.
 - **Cancelación del backoff SSE al cerrar la página (issue #194)**: el backoff de
   #177 dejaba un `setTimeout` de reconexión en el aire cuando se cerraba el panel,
   con su `EventSource` viva asociada. `connectEvents` ahora registra handlers de
