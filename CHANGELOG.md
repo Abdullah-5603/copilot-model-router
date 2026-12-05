@@ -8,6 +8,10 @@ All notable changes to the model-router extension are documented here.
 This file is updated automatically by `release.yml` after every GitHub
 release, so its entries mirror the published release notes.
 
+## [1.0.94] - 2026-12-05
+
+- fix(release): correct version-source comment and add exemptionSummary to scoped success (#276) ([#287](https://github.com/svg153/copilot-model-router/pull/287))
+
 ## [1.0.93] - 2026-12-05
 
 - fix(security): pin enrichment manifest digest to break snapshot+manifest TOFU pair (#277) ([#285](https://github.com/svg153/copilot-model-router/pull/285))
