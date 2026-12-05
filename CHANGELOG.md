@@ -8,6 +8,10 @@ All notable changes to the model-router extension are documented here.
 This file is updated automatically by `release.yml` after every GitHub
 release, so its entries mirror the published release notes.
 
+## [1.0.76] - 2026-12-05
+
+- ci(release): exencion del gate de rollback indexada por SHA de bump (#232) ([#242](https://github.com/svg153/copilot-model-router/pull/242))
+
 ## [1.0.75] - 2026-12-05
 
 - test: limpiar COPILOT_ROUTER_TMP_GC_MS en bloques try/finally (#235) ([#240](https://github.com/svg153/copilot-model-router/pull/240))
