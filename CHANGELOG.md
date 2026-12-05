@@ -8,6 +8,11 @@ All notable changes to the model-router extension are documented here.
 This file is updated automatically by `release.yml` after every GitHub
 release, so its entries mirror the published release notes.
 
+## [1.0.72] - 2026-12-05
+
+- chore(ci): CODEOWNERS para workflows y gate de integridad + docs de proteccion ([#226](https://github.com/svg153/copilot-model-router/pull/226))
+- fix: bound the undo-depth cache re-scan loop with a cap + backoff (#233) ([#237](https://github.com/svg153/copilot-model-router/pull/237))
+
 ## [1.0.71] - 2026-12-05
 
 - refactor(core): remove dead code and eslint-disable from defaultRoutingFor (#217) ([#225](https://github.com/svg153/copilot-model-router/pull/225))
