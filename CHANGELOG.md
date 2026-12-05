@@ -8,6 +8,10 @@ All notable changes to the model-router extension are documented here.
 This file is updated automatically by `release.yml` after every GitHub
 release, so its entries mirror the published release notes.
 
+## [1.0.112] - 2026-12-05
+
+- test(e2e): cover per-agent model pin persisted + honored (#335) ([#343](https://github.com/svg153/copilot-model-router/pull/343))
+
 ## [1.0.111] - 2026-12-05
 
 - ci: enforce golden-file sync + regen docs ([#340](https://github.com/svg153/copilot-model-router/pull/340))
