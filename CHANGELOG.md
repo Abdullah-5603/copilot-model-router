@@ -8,6 +8,10 @@ All notable changes to the model-router extension are documented here.
 This file is updated automatically by `release.yml` after every GitHub
 release, so its entries mirror the published release notes.
 
+## [1.0.81] - 2026-12-05
+
+- refactor(i18n): name-based SECTION_MAP so README reorders keep parity ([#256](https://github.com/svg153/copilot-model-router/pull/256))
+
 ## [1.0.80] - 2026-12-05
 
 - feat(release-integrity): detect orphan tags and wrong-tree tags ([#254](https://github.com/svg153/copilot-model-router/pull/254))
