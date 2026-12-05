@@ -8,6 +8,10 @@ All notable changes to the model-router extension are documented here.
 This file is updated automatically by `release.yml` after every GitHub
 release, so its entries mirror the published release notes.
 
+## [1.0.98] - 2026-12-05
+
+- refactor(server): modularize server.mjs into routes/sse/persistence (#294) ([#304](https://github.com/svg153/copilot-model-router/pull/304))
+
 ## [1.0.97] - 2026-12-05
 
 - refactor(scripts): make checkReleaseIntegrity pure (PR #301 review follow-up) ([#303](https://github.com/svg153/copilot-model-router/pull/303))
