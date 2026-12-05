@@ -8,6 +8,11 @@ All notable changes to the model-router extension are documented here.
 This file is updated automatically by `release.yml` after every GitHub
 release, so its entries mirror the published release notes.
 
+## [1.0.78] - 2026-12-05
+
+- docs: update README with v1.0.72-v1.0.77 features ([#251](https://github.com/svg153/copilot-model-router/pull/251))
+- docs: document undo-scan backoff latency bound (6125 ms) ([#252](https://github.com/svg153/copilot-model-router/pull/252))
+
 ## [1.0.77] - 2026-12-05
 
 - perf(enrichment): fetch del snapshot y del manifest en paralelo con presupuesto comun ([#241](https://github.com/svg153/copilot-model-router/pull/241))
