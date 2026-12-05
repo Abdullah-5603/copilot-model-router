@@ -8,6 +8,14 @@ All notable changes to the model-router extension are documented here.
 This file is updated automatically by `release.yml` after every GitHub
 release, so its entries mirror the published release notes.
 
+## [1.0.63] - 2026-12-05
+
+- fix(persistence): GC cubre tmp de routing.json y removed solo cuenta unlinks exitosos (#192) ([#201](https://github.com/svg153/copilot-model-router/pull/201))
+- fix(renderer): cancelar timer de reconexion SSE en pagehide/unload (#194) ([#203](https://github.com/svg153/copilot-model-router/pull/203))
+- chore(release): documentar drift v1.0.33 y gate CI de integridad tag/CHANGELOG (#195) ([#202](https://github.com/svg153/copilot-model-router/pull/202))
+- hardening(persistence): gatear injectFsFailure tras COPILOT_ROUTER_FS_INJECTION=1 (#198) ([#204](https://github.com/svg153/copilot-model-router/pull/204))
+- chore(ci): eslint de correccion + job en test.yml (#199) ([#205](https://github.com/svg153/copilot-model-router/pull/205))
+
 ## [1.0.62] - 2026-12-05
 
 - fix(persistence): GC de ficheros *.tmp huerfanos en ROUTERS_DIR (#179) ([#190](https://github.com/svg153/copilot-model-router/pull/190))
