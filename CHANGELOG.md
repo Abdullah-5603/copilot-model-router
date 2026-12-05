@@ -8,6 +8,12 @@ All notable changes to the model-router extension are documented here.
 This file is updated automatically by `release.yml` after every GitHub
 release, so its entries mirror the published release notes.
 
+## [1.0.90] - 2026-12-05
+
+- ci: daily full release integrity scheduled job (no --scope-to) ([#279](https://github.com/svg153/copilot-model-router/pull/279))
+- fix(release): hard error when --scope-to/--changelog passed with no value (#275) ([#282](https://github.com/svg153/copilot-model-router/pull/282))
+- fix(release): broaden orphan/wrong-tree scan to all v* tags ([#283](https://github.com/svg153/copilot-model-router/pull/283))
+
 ## [1.0.89] - 2026-12-05
 
 - feat(release): emit out-of-scope findings as GitHub ::warning:: annotations (#272) ([#281](https://github.com/svg153/copilot-model-router/pull/281))
