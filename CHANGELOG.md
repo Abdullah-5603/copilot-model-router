@@ -8,6 +8,10 @@ All notable changes to the model-router extension are documented here.
 This file is updated automatically by `release.yml` after every GitHub
 release, so its entries mirror the published release notes.
 
+## [1.0.74] - 2026-12-05
+
+- docs: English README and ES/EN parity check (#231) ([#239](https://github.com/svg153/copilot-model-router/pull/239))
+
 ## [1.0.73] - 2026-12-05
 
 - ci: script to apply and verify main branch protection ([#238](https://github.com/svg153/copilot-model-router/pull/238))
