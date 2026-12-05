@@ -8,6 +8,13 @@ All notable changes to the model-router extension are documented here.
 This file is updated automatically by `release.yml` after every GitHub
 release, so its entries mirror the published release notes.
 
+## [1.0.115] - 2026-12-05
+
+- docs: fix 5 broken intra-docs links (docs/ path bug) ([#354](https://github.com/svg153/copilot-model-router/pull/354))
+- docs: fix 5 stale build-data.mjs line citations in threat model §7 ([#353](https://github.com/svg153/copilot-model-router/pull/353))
+- docs: fix broken backtick in README.md and stale comment in renderer-flows.test ([#355](https://github.com/svg153/copilot-model-router/pull/355))
+- e2e: make client module count dynamic (>= 10) closes #352 ([#356](https://github.com/svg153/copilot-model-router/pull/356))
+
 ## [1.0.114] - 2026-12-05
 
 - chore: refresh model data snapshot ([#344](https://github.com/svg153/copilot-model-router/pull/344))
