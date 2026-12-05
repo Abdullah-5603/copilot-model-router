@@ -8,6 +8,14 @@ All notable changes to the model-router extension are documented here.
 This file is updated automatically by `release.yml` after every GitHub
 release, so its entries mirror the published release notes.
 
+## [1.0.116] - 2026-12-05
+
+- ci: add internal markdown link checker for docs/ closes #350 ([#357](https://github.com/svg153/copilot-model-router/pull/357))
+- docs: correct module count in testing-ci.md (eight -> ten) ([#362](https://github.com/svg153/copilot-model-router/pull/362))
+- Add containment check to check-links.mjs (path traversal defense) ([#363](https://github.com/svg153/copilot-model-router/pull/363))
+- fix(build-data): robust path containment validation ([#364](https://github.com/svg153/copilot-model-router/pull/364))
+- fix(server): guarantee SSE heartbeat cleanup on every exit path (#360) ([#365](https://github.com/svg153/copilot-model-router/pull/365))
+
 ## [1.0.115] - 2026-12-05
 
 - docs: fix 5 broken intra-docs links (docs/ path bug) ([#354](https://github.com/svg153/copilot-model-router/pull/354))
