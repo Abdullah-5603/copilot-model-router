@@ -8,6 +8,10 @@ All notable changes to the model-router extension are documented here.
 This file is updated automatically by `release.yml` after every GitHub
 release, so its entries mirror the published release notes.
 
+## [1.0.85] - 2026-12-05
+
+- test(e2e): ampliar cobertura guardar/aplicar/undo/pins/412/catálogo (#264) ([#268](https://github.com/svg153/copilot-model-router/pull/268))
+
 ## [1.0.84] - 2026-12-05
 
 - fix: quick wins r12 — debug log, postpush perms, fetch-tags comment (#257 #258 #259) ([#265](https://github.com/svg153/copilot-model-router/pull/265))
