@@ -8,6 +8,10 @@ All notable changes to the model-router extension are documented here.
 This file is updated automatically by `release.yml` after every GitHub
 release, so its entries mirror the published release notes.
 
+## [1.0.88] - 2026-12-05
+
+- test(e2e-lifecycle): fix shadowed after hook and add leak assertions on 412 ([#280](https://github.com/svg153/copilot-model-router/pull/280))
+
 ## [1.0.87] - 2026-12-05
 
 - feat(release): scope post-push integrity gate to the bumped version (#263) ([#270](https://github.com/svg153/copilot-model-router/pull/270))
