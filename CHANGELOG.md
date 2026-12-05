@@ -8,6 +8,10 @@ All notable changes to the model-router extension are documented here.
 This file is updated automatically by `release.yml` after every GitHub
 release, so its entries mirror the published release notes.
 
+## [1.0.68] - 2026-12-05
+
+- refactor(persistence): split routing-persistence into submodules behind a stable facade ([#209](https://github.com/svg153/copilot-model-router/pull/209))
+
 ## [1.0.67] - 2026-12-05
 
 - fix(persistence): floor COPILOT_ROUTER_TMP_GC_MS to protect in-flight tmp ([#208](https://github.com/svg153/copilot-model-router/pull/208))
