@@ -8,6 +8,10 @@ All notable changes to the model-router extension are documented here.
 This file is updated automatically by `release.yml` after every GitHub
 release, so its entries mirror the published release notes.
 
+## [1.0.53] - 2026-12-05
+
+- feat(undo): pila multi-paso de deshaceres para routers (#166) ([#174](https://github.com/svg153/copilot-model-router/pull/174))
+
 ## [1.0.52] - 2026-12-05
 
 - docs: maintain CHANGELOG.md automatically on release ([#171](https://github.com/svg153/copilot-model-router/pull/171))
