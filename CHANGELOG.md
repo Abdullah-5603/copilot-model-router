@@ -8,6 +8,14 @@ All notable changes to the model-router extension are documented here.
 This file is updated automatically by `release.yml` after every GitHub
 release, so its entries mirror the published release notes.
 
+## [1.0.70] - 2026-12-05
+
+- docs: threat model of the loopback server token (ES/EN) ([#229](https://github.com/svg153/copilot-model-router/pull/229))
+- ci: align Node versions across workflows to 22 (#213) ([#220](https://github.com/svg153/copilot-model-router/pull/220))
+- fix(persistence): reclaim future-ts tmp orphans (#212) ([#221](https://github.com/svg153/copilot-model-router/pull/221))
+- fix(ci): release rollback also reverts the bump commit (#211) ([#223](https://github.com/svg153/copilot-model-router/pull/223))
+- fix(renderer): give up SSE reconnects after repeated stale-token rejections (#214) ([#224](https://github.com/svg153/copilot-model-router/pull/224))
+
 ## [1.0.69] - 2026-12-05
 
 - test: revive the vacuous routing.json source guard after split #209 (#210) ([#222](https://github.com/svg153/copilot-model-router/pull/222))
