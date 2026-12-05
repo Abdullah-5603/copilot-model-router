@@ -8,6 +8,10 @@ All notable changes to the model-router extension are documented here.
 This file is updated automatically by `release.yml` after every GitHub
 release, so its entries mirror the published release notes.
 
+## [1.0.79] - 2026-12-05
+
+- docs(enrichment): document ref'd timer behavior and consumer impact ([#253](https://github.com/svg153/copilot-model-router/pull/253))
+
 ## [1.0.78] - 2026-12-05
 
 - docs: update README with v1.0.72-v1.0.77 features ([#251](https://github.com/svg153/copilot-model-router/pull/251))
