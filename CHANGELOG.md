@@ -8,6 +8,10 @@ All notable changes to the model-router extension are documented here.
 This file is updated automatically by `release.yml` after every GitHub
 release, so its entries mirror the published release notes.
 
+## [1.0.99] - 2026-12-05
+
+- chore: refresh model data snapshot ([#286](https://github.com/svg153/copilot-model-router/pull/286))
+
 ## [1.0.98] - 2026-12-05
 
 - refactor(server): modularize server.mjs into routes/sse/persistence (#294) ([#304](https://github.com/svg153/copilot-model-router/pull/304))
