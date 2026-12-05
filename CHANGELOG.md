@@ -8,6 +8,10 @@ All notable changes to the model-router extension are documented here.
 This file is updated automatically by `release.yml` after every GitHub
 release, so its entries mirror the published release notes.
 
+## [1.0.87] - 2026-12-05
+
+- feat(release): scope post-push integrity gate to the bumped version (#263) ([#270](https://github.com/svg153/copilot-model-router/pull/270))
+
 ## [1.0.86] - 2026-12-05
 
 - feat(tests): controlled goldens regeneration script (issue #261) ([#269](https://github.com/svg153/copilot-model-router/pull/269))
