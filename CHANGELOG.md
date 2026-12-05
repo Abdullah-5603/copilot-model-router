@@ -8,6 +8,10 @@ All notable changes to the model-router extension are documented here.
 This file is updated automatically by `release.yml` after every GitHub
 release, so its entries mirror the published release notes.
 
+## [1.0.60] - 2026-12-05
+
+- docs(persistence): document the in-process scope of the 412 optimistic lock (#182) ([#189](https://github.com/svg153/copilot-model-router/pull/189))
+
 ## [1.0.59] - 2026-12-05
 
 - fix(server): SSE over-limit uses clean 503 + client exponential backoff ([#186](https://github.com/svg153/copilot-model-router/pull/186))
