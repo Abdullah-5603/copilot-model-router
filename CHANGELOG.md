@@ -8,6 +8,10 @@ All notable changes to the model-router extension are documented here.
 This file is updated automatically by `release.yml` after every GitHub
 release, so its entries mirror the published release notes.
 
+## [1.0.62] - 2026-12-05
+
+- fix(persistence): GC de ficheros *.tmp huerfanos en ROUTERS_DIR (#179) ([#190](https://github.com/svg153/copilot-model-router/pull/190))
+
 ## [1.0.61] - 2026-12-05
 
 - test/persistence: journal crash recovery + newer-truth guard in finaliseRenameJournal ([#191](https://github.com/svg153/copilot-model-router/pull/191))
