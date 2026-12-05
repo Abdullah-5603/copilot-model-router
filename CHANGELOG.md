@@ -8,6 +8,10 @@ All notable changes to the model-router extension are documented here.
 This file is updated automatically by `release.yml` after every GitHub
 release, so its entries mirror the published release notes.
 
+## [1.0.65] - 2026-12-05
+
+- hardening(server): exigir token en GET /events contra agotamiento de slots SSE (#197) ([#206](https://github.com/svg153/copilot-model-router/pull/206))
+
 ## [1.0.64] - 2026-12-05
 
 - No pull requests recorded in the release notes. See the [full diff](https://github.com/svg153/copilot-model-router/compare/v1.0.63...v1.0.64).
