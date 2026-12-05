@@ -8,6 +8,10 @@ All notable changes to the model-router extension are documented here.
 This file is updated automatically by `release.yml` after every GitHub
 release, so its entries mirror the published release notes.
 
+## [1.0.104] - 2026-12-05
+
+- test(persistence): error recovery tests for routing.json (ENOSPC/EACCES/EPERM) ([#318](https://github.com/svg153/copilot-model-router/pull/318))
+
 ## [1.0.103] - 2026-12-05
 
 - ci: run test suite on refresh-data PRs before merge (#311) ([#316](https://github.com/svg153/copilot-model-router/pull/316))
