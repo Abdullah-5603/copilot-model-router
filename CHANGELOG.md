@@ -8,6 +8,11 @@ All notable changes to the model-router extension are documented here.
 This file is updated automatically by `release.yml` after every GitHub
 release, so its entries mirror the published release notes.
 
+## [1.0.52] - 2026-12-05
+
+- docs: maintain CHANGELOG.md automatically on release ([#171](https://github.com/svg153/copilot-model-router/pull/171))
+- test: 6 core/config e2e flows for the renderer client (15 total) ([#173](https://github.com/svg153/copilot-model-router/pull/173))
+
 ## [1.0.51] - 2026-12-05
 
 - test: adversarial fuzz for router name validation + reserved-name guard ([#172](https://github.com/svg153/copilot-model-router/pull/172))
