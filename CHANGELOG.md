@@ -8,6 +8,10 @@ All notable changes to the model-router extension are documented here.
 This file is updated automatically by `release.yml` after every GitHub
 release, so its entries mirror the published release notes.
 
+## [1.0.92] - 2026-12-05
+
+- feat(server): request/idle timeout on loopback server (anti slow-client) ([#284](https://github.com/svg153/copilot-model-router/pull/284))
+
 ## [1.0.91] - 2026-12-05
 
 - No pull requests recorded in the release notes. See the [full diff](https://github.com/svg153/copilot-model-router/compare/v1.0.90...v1.0.91).
