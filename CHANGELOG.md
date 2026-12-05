@@ -8,6 +8,10 @@ All notable changes to the model-router extension are documented here.
 This file is updated automatically by `release.yml` after every GitHub
 release, so its entries mirror the published release notes.
 
+## [1.0.69] - 2026-12-05
+
+- test: revive the vacuous routing.json source guard after split #209 (#210) ([#222](https://github.com/svg153/copilot-model-router/pull/222))
+
 ## [1.0.68] - 2026-12-05
 
 - refactor(persistence): split routing-persistence into submodules behind a stable facade ([#209](https://github.com/svg153/copilot-model-router/pull/209))
