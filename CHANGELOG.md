@@ -8,6 +8,12 @@ All notable changes to the model-router extension are documented here.
 This file is updated automatically by `release.yml` after every GitHub
 release, so its entries mirror the published release notes.
 
+## [1.0.111] - 2026-12-05
+
+- ci: enforce golden-file sync + regen docs ([#340](https://github.com/svg153/copilot-model-router/pull/340))
+- docs(security): refresh-data threat model ([#341](https://github.com/svg153/copilot-model-router/pull/341))
+- fix(persistence): guard JSON.parse on untrusted input ([#342](https://github.com/svg153/copilot-model-router/pull/342))
+
 ## [1.0.110] - 2026-12-05
 
 - chore: refresh model data snapshot ([#332](https://github.com/svg153/copilot-model-router/pull/332))
