@@ -8,6 +8,11 @@ All notable changes to the model-router extension are documented here.
 This file is updated automatically by `release.yml` after every GitHub
 release, so its entries mirror the published release notes.
 
+## [1.0.134] - 2026-12-06
+
+- ci: informational Node 26 coverage leg + margin over floors (#414) ([#422](https://github.com/svg153/copilot-model-router/pull/422))
+- docs: fix section reference in timing test comment ([#423](https://github.com/svg153/copilot-model-router/pull/423))
+
 ## [1.0.133] - 2026-12-06
 
 - No pull requests recorded in the release notes. See the [full diff](https://github.com/svg153/copilot-model-router/compare/v1.0.132...v1.0.133).
