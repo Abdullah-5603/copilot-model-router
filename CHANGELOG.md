@@ -8,6 +8,10 @@ All notable changes to the model-router extension are documented here.
 This file is updated automatically by `release.yml` after every GitHub
 release, so its entries mirror the published release notes.
 
+## [1.0.120] - 2026-12-06
+
+- chore: refresh model data snapshot ([#366](https://github.com/svg153/copilot-model-router/pull/366))
+
 ## [1.0.119] - 2026-12-06
 
 - ci: add informational test coverage step (#374) ([#378](https://github.com/svg153/copilot-model-router/pull/378))
