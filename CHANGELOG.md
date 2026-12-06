@@ -8,6 +8,11 @@ All notable changes to the model-router extension are documented here.
 This file is updated automatically by `release.yml` after every GitHub
 release, so its entries mirror the published release notes.
 
+## [1.0.123] - 2026-12-06
+
+- docs: add CONTRIBUTING.md with commit separation guide (#386) ([#395](https://github.com/svg153/copilot-model-router/pull/395))
+- test: ampliar cobertura e2e con flujos completos (#387) ([#396](https://github.com/svg153/copilot-model-router/pull/396))
+
 ## [1.0.122] - 2026-12-06
 
 - chore: use glob pattern in e2e:renderer script ([#389](https://github.com/svg153/copilot-model-router/pull/389))
