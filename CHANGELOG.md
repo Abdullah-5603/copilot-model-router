@@ -8,6 +8,10 @@ All notable changes to the model-router extension are documented here.
 This file is updated automatically by `release.yml` after every GitHub
 release, so its entries mirror the published release notes.
 
+## [1.0.131] - 2026-12-06
+
+- No pull requests recorded in the release notes. See the [full diff](https://github.com/svg153/copilot-model-router/compare/v1.0.130...v1.0.131).
+
 ## [1.0.130] - 2026-12-06
 
 - ci: modernize Node matrix (drop EOL 20, add 24) ([#418](https://github.com/svg153/copilot-model-router/pull/418))
