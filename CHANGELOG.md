@@ -8,6 +8,10 @@ All notable changes to the model-router extension are documented here.
 This file is updated automatically by `release.yml` after every GitHub
 release, so its entries mirror the published release notes.
 
+## [1.0.129] - 2026-12-06
+
+- ci: coverage regression gate with documented floors ([#410](https://github.com/svg153/copilot-model-router/pull/410))
+
 ## [1.0.128] - 2026-12-06
 
 - ci: validate models-enriched.json schema in refresh workflow ([#405](https://github.com/svg153/copilot-model-router/pull/405))
