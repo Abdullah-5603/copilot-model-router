@@ -8,6 +8,11 @@ All notable changes to the model-router extension are documented here.
 This file is updated automatically by `release.yml` after every GitHub
 release, so its entries mirror the published release notes.
 
+## [1.0.128] - 2026-12-06
+
+- ci: validate models-enriched.json schema in refresh workflow ([#405](https://github.com/svg153/copilot-model-router/pull/405))
+- docs: document pin validation 400 and e2e:renderer auto-collection ([#409](https://github.com/svg153/copilot-model-router/pull/409))
+
 ## [1.0.127] - 2026-12-06
 
 - No pull requests recorded in the release notes. See the [full diff](https://github.com/svg153/copilot-model-router/compare/v1.0.126...v1.0.127).
