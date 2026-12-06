@@ -8,6 +8,10 @@ All notable changes to the model-router extension are documented here.
 This file is updated automatically by `release.yml` after every GitHub
 release, so its entries mirror the published release notes.
 
+## [1.0.125] - 2026-12-06
+
+- test: guard that npm script file references exist (#398) ([#404](https://github.com/svg153/copilot-model-router/pull/404))
+
 ## [1.0.124] - 2026-12-06
 
 - chore: refresh model data snapshot ([#391](https://github.com/svg153/copilot-model-router/pull/391))
