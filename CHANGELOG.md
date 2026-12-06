@@ -8,6 +8,12 @@ All notable changes to the model-router extension are documented here.
 This file is updated automatically by `release.yml` after every GitHub
 release, so its entries mirror the published release notes.
 
+## [1.0.119] - 2026-12-06
+
+- ci: add informational test coverage step (#374) ([#378](https://github.com/svg153/copilot-model-router/pull/378))
+- fix(ci): run test suite inline in refresh-data instead of dispatching test.yml (#375) ([#379](https://github.com/svg153/copilot-model-router/pull/379))
+- refactor: split renderer-flows.test.mjs into per-flow test files ([#380](https://github.com/svg153/copilot-model-router/pull/380))
+
 ## [1.0.118] - 2026-12-05
 
 - refactor: unify path-containment helpers into shared scripts/lib/path-contained.mjs ([#377](https://github.com/svg153/copilot-model-router/pull/377))
