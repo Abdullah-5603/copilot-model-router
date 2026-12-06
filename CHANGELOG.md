@@ -8,6 +8,10 @@ All notable changes to the model-router extension are documented here.
 This file is updated automatically by `release.yml` after every GitHub
 release, so its entries mirror the published release notes.
 
+## [1.0.137] - 2026-12-06
+
+- ci: pin GitHub Actions to full SHAs + anti-regression guard ([#438](https://github.com/svg153/copilot-model-router/pull/438))
+
 ## [1.0.136] - 2026-12-06
 
 - No pull requests recorded in the release notes. See the [full diff](https://github.com/svg153/copilot-model-router/compare/v1.0.135...v1.0.136).
