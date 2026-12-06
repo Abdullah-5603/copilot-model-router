@@ -8,6 +8,13 @@ All notable changes to the model-router extension are documented here.
 This file is updated automatically by `release.yml` after every GitHub
 release, so its entries mirror the published release notes.
 
+## [1.0.140] - 2026-12-06
+
+- chore: regla eol-last y diagnóstico !cancelled() en coverage-node-gate ([#449](https://github.com/svg153/copilot-model-router/pull/449))
+- ci: eliminar actions: write de refresh-data.yml ([#450](https://github.com/svg153/copilot-model-router/pull/450))
+- ci: arreglar generador de release notes y backfill CHANGELOG 1.0.136 ([#451](https://github.com/svg153/copilot-model-router/pull/451))
+- docs: corregir prosa obsoleta de cobertura Node 26 en testing-ci.md ([#452](https://github.com/svg153/copilot-model-router/pull/452))
+
 ## [1.0.139] - 2026-12-06
 
 - chore: refresh model data snapshot ([#439](https://github.com/svg153/copilot-model-router/pull/439))
