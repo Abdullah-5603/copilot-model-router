@@ -8,6 +8,10 @@ All notable changes to the model-router extension are documented here.
 This file is updated automatically by `release.yml` after every GitHub
 release, so its entries mirror the published release notes.
 
+## [1.0.133] - 2026-12-06
+
+- No pull requests recorded in the release notes. See the [full diff](https://github.com/svg153/copilot-model-router/compare/v1.0.132...v1.0.133).
+
 ## [1.0.132] - 2026-12-06
 
 - ci: guard Node >= 21 para test:coverage (glob no expandido en Node 20) ([#421](https://github.com/svg153/copilot-model-router/pull/421))
