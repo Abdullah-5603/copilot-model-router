@@ -8,6 +8,15 @@ All notable changes to the model-router extension are documented here.
 This file is updated automatically by `release.yml` after every GitHub
 release, so its entries mirror the published release notes.
 
+## [1.0.135] - 2026-12-06
+
+- ci: cover npm ecosystem in dependabot ([#432](https://github.com/svg153/copilot-model-router/pull/432))
+- ci: surface Node 26 coverage-leg degradation as warning (#425) ([#433](https://github.com/svg153/copilot-model-router/pull/433))
+- ci: expand release paths to scripts and document policy (#427) ([#434](https://github.com/svg153/copilot-model-router/pull/434))
+- test: guard for docs section cross-references in comments (#426) ([#435](https://github.com/svg153/copilot-model-router/pull/435))
+- refactor: split enrichment test suite by group (#431) ([#436](https://github.com/svg153/copilot-model-router/pull/436))
+- refactor: split e2e suite into domain modules (#430) ([#437](https://github.com/svg153/copilot-model-router/pull/437))
+
 ## [1.0.134] - 2026-12-06
 
 - ci: informational Node 26 coverage leg + margin over floors (#414) ([#422](https://github.com/svg153/copilot-model-router/pull/422))
