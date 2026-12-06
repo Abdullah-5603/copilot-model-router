@@ -8,6 +8,10 @@ All notable changes to the model-router extension are documented here.
 This file is updated automatically by `release.yml` after every GitHub
 release, so its entries mirror the published release notes.
 
+## [1.0.124] - 2026-12-06
+
+- chore: refresh model data snapshot ([#391](https://github.com/svg153/copilot-model-router/pull/391))
+
 ## [1.0.123] - 2026-12-06
 
 - docs: add CONTRIBUTING.md with commit separation guide (#386) ([#395](https://github.com/svg153/copilot-model-router/pull/395))
