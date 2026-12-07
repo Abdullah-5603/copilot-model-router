@@ -18,6 +18,7 @@ const { CLIENT_ROUTERS_CORE } = await import("../renderer/client-routers-core.mj
 const { CLIENT_CATALOG } = await import("../renderer/client-catalog.mjs");
 const { CLIENT_BENCH } = await import("../renderer/client-bench.mjs");
 const { CLIENT_SCENE } = await import("../renderer/client-scene.mjs");
+const { CLIENT_SCENE_RENDER } = await import("../renderer/client-scene-render.mjs");
 const { CLIENT_GUIDE } = await import("../renderer/client-guide.mjs");
 const { CLIENT_ACTIONS } = await import("../renderer/client-actions.mjs");
 const { CLIENT_MODAL } = await import("../renderer/client-modal.mjs");
@@ -27,7 +28,8 @@ const { FIXTURE } = await import("./fixtures/renderer-state.mjs");
 // Same order as the CLIENT join inside renderer/index.mjs. Issue #336: the
 // modal and SSE units were extracted out of client-actions.mjs but are still
 // embedded through it, so they are listed after it (their first lines appear
-// inside the actions section of the rendered document).
+// inside the actions section of the rendered document). Issue #466 follows the
+// same rule for client-scene-render.mjs, extracted out of client-scene.mjs.
 const CLIENT_MODULES = {
     "client-core": CLIENT_CORE,
     "client-routing": CLIENT_ROUTING,
@@ -39,6 +41,7 @@ const CLIENT_MODULES = {
     "client-catalog": CLIENT_CATALOG,
     "client-bench": CLIENT_BENCH,
     "client-scene": CLIENT_SCENE,
+    "client-scene-render": CLIENT_SCENE_RENDER,
     "client-guide": CLIENT_GUIDE,
     "client-actions": CLIENT_ACTIONS,
     "client-modal": CLIENT_MODAL,
