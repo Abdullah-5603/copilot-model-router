@@ -125,6 +125,31 @@ nivel de fuente en `model-router/test/atomic-write.test.mjs` fijan el doble gate
 para que un refactor futuro no pueda eliminar silenciosamente ninguna de las
 dos condiciones.
 
+### Prohibited pattern: `new Function()` / Patrón prohibido: `new Function()` (issue #497)
+
+EN: `new Function()` is **forbidden in production code**. It is `eval` in
+disguise: it defeats CSP, hides dependencies from static analysis and review,
+and makes shipped behavior unauditable. The only sanctioned use in this repo is
+inside test files that need to execute actually-shipped code with fixed
+inputs — e.g. `model-router/test/degraded-warning-i18n.test.mjs` evaluates the
+real `degradedWarningText` with a pinned `UI_LANG` to verify its bilingual
+output. That occurrence carries an explicit ⛔ comment marking it test-only.
+If production code needs dynamic dispatch, use an explicit function map /
+switch, never string-to-code evaluation. A PR that introduces `new Function()`
+outside `model-router/test/` must be rejected in review.
+
+ES: `new Function()` está **prohibido en código de producción**. Es `eval`
+disfrazado: rompe la CSP, oculta dependencias al análisis estático y al review,
+y hace que el comportamiento publicado sea inauditable. El único uso sancionado
+en este repo es dentro de ficheros de test que necesitan ejecutar código real
+distribuido con entradas fijas — p. ej.
+`model-router/test/degraded-warning-i18n.test.mjs` evalúa el auténtico
+`degradedWarningText` con un `UI_LANG` fijo para verificar su salida bilingüe.
+Esa ocurrencia lleva un comentario explícito ⛔ marcándola como test-only. Si el
+código de producción necesita dispatch dinámico, usa un mapa de funciones o un
+switch explícito, nunca evaluación de strings como código. Un PR que introduzca
+`new Function()` fuera de `model-router/test/` debe rechazarse en review.
+
 ## 2. README figure gates / Gates de cifras del README
 
 Both READMEs are machine-checked, so documentation cannot drift from the shipped data:
