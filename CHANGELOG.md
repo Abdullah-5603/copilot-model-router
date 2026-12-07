@@ -8,6 +8,13 @@ All notable changes to the model-router extension are documented here.
 This file is updated automatically by `release.yml` after every GitHub
 release, so its entries mirror the published release notes.
 
+## [1.0.156] - 2026-12-07
+
+- docs: sync README ES/EN doc tables post round 13 ([#529](https://github.com/svg153/copilot-model-router/pull/529))
+- Vendor: pin SHA-256 checksums for committed three.js binaries ([#526](https://github.com/svg153/copilot-model-router/pull/526))
+- test(e2e): cover #516 audit gaps — failed-apply undo, empty-catalog pins, invalid bodies, sanitized 500 ([#530](https://github.com/svg153/copilot-model-router/pull/530))
+- test: structural (non-cosmetic) renderer test + documented regen ritual (#524) ([#535](https://github.com/svg153/copilot-model-router/pull/535))
+
 ## [1.0.155] - 2026-12-07
 
 - feat: JSDoc @typedef + checkJs for routing/ and persistence/ ([#513](https://github.com/svg153/copilot-model-router/pull/513))
