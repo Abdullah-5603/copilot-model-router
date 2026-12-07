@@ -8,6 +8,22 @@ All notable changes to the model-router extension are documented here.
 This file is updated automatically by `release.yml` after every GitHub
 release, so its entries mirror the published release notes.
 
+## [1.0.150] - 2026-12-07
+
+- ci: endurecer la puerta de cobertura frente a la fragilidad del Node 22 pin (#469) ([#479](https://github.com/svg153/copilot-model-router/pull/479))
+- security: doble gate de seams FS — NODE_ENV=test requerido (COPILOT_ROUTER_FS_INJECTION/FSYNC) ([#475](https://github.com/svg153/copilot-model-router/pull/475))
+- refactor: dividir styles.mjs (504) y client-routers.mjs (469) ([#480](https://github.com/svg153/copilot-model-router/pull/480))
+- refactor: split enrichment.mjs into sub-modules ([#474](https://github.com/svg153/copilot-model-router/pull/474))
+- security: mover token SSE del query param al header Authorization (cliente fetch-based) (#467) ([#477](https://github.com/svg153/copilot-model-router/pull/477))
+- refactor: dividir client-scene.mjs y undo-stack.mjs con split verbatim ([#476](https://github.com/svg153/copilot-model-router/pull/476))
+- fix(ci): fijar NODE_ENV=test en test.yml y release.yml para tests de seams ([#488](https://github.com/svg153/copilot-model-router/pull/488))
+- fix(ci): resolve 18 lint errors (eol-last, re-exports, no-undef) (#482) ([#491](https://github.com/svg153/copilot-model-router/pull/491))
+- test: isolate pin-healing test (Closes #485) ([#493](https://github.com/svg153/copilot-model-router/pull/493))
+- security: CSP fail-closed (Closes #484) ([#490](https://github.com/svg153/copilot-model-router/pull/490))
+- fix: registrar breaking change SSE (#477) en CHANGELOG + corregir indentación package.json ([#489](https://github.com/svg153/copilot-model-router/pull/489))
+- refactor: rename styles-constants-2 to styles-modals (Closes #486) ([#492](https://github.com/svg153/copilot-model-router/pull/492))
+- docs: refresh architecture.md post-split (Closes #487) ([#494](https://github.com/svg153/copilot-model-router/pull/494))
+
 ## [1.0.149] - 2026-12-07
 
 - **BREAKING**: security: Token SSE migrado de query param (?token=) a Authorization: Bearer header; el query param legacy `?token=` deliberadamente NO se lee y ahora responde 403 ([#477](https://github.com/svg153/copilot-model-router/pull/477))
