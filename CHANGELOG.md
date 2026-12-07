@@ -10,6 +10,13 @@ release, so its entries mirror the published release notes.
 
 Versiones anteriores / Older releases: [CHANGELOG-history.md](CHANGELOG-history.md).
 
+## [1.0.180] - 2026-12-07
+
+- docs: clarify historical 88/84/82 floors in testing-ci.md ([#644](https://github.com/svg153/copilot-model-router/pull/644))
+- test: add aggregated e2e:all script (smoke + e2e + renderer flows) ([#645](https://github.com/svg153/copilot-model-router/pull/645))
+- ci: surface coverage gate margins and warn under 2pt (#633) ([#646](https://github.com/svg153/copilot-model-router/pull/646))
+- ci: batch auto-releases per merge window ([#647](https://github.com/svg153/copilot-model-router/pull/647))
+
 ## [1.0.179] - 2026-12-07
 
 - test(hygiene): add temp-dir cleanup to undo-commands tests ([#628](https://github.com/svg153/copilot-model-router/pull/628))
@@ -30,14 +37,4 @@ Versiones anteriores / Older releases: [CHANGELOG-history.md](CHANGELOG-history.
 ## [1.0.176] - 2026-12-07
 
 - No pull requests recorded in the release notes. See the [full diff](https://github.com/svg153/copilot-model-router/compare/v1.0.175...v1.0.176).
-
-## [1.0.175] - 2026-12-07
-
-- fix: correct obsolete engines comments in workflow comments (>=20 -> >=22) ([#607](https://github.com/svg153/copilot-model-router/pull/607))
-- test: replace source-regex assertion with behavioral rename checks (#600) ([#608](https://github.com/svg153/copilot-model-router/pull/608))
-- test: add direct unit tests for undo-commands.mjs ([#609](https://github.com/svg153/copilot-model-router/pull/609))
-- test: add direct unit tests for persistence leaf modules (#602) ([#610](https://github.com/svg153/copilot-model-router/pull/610))
-- test: cover run-tests.mjs NODE_ENV injection and smoke.mjs gate ([#611](https://github.com/svg153/copilot-model-router/pull/611))
-- docs: document MODEL_ROUTER_DATA_OUT in configuration.md env vars table ([#612](https://github.com/svg153/copilot-model-router/pull/612))
-- test(install): cover backup/restore in CI and fix cross-platform path ([#613](https://github.com/svg153/copilot-model-router/pull/613))
 
