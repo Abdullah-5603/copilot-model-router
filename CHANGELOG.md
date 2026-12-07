@@ -8,6 +8,10 @@ All notable changes to the model-router extension are documented here.
 This file is updated automatically by `release.yml` after every GitHub
 release, so its entries mirror the published release notes.
 
+## [1.0.146] - 2026-12-07
+
+- refactor: dividir routing-core.mjs en modulos por dominio ([#458](https://github.com/svg153/copilot-model-router/pull/458))
+
 ## [1.0.145] - 2026-12-06
 
 - refactor: dividir release-integrity.test.mjs por dominio ([#455](https://github.com/svg153/copilot-model-router/pull/455))
