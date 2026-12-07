@@ -8,6 +8,11 @@ All notable changes to the model-router extension are documented here.
 This file is updated automatically by `release.yml` after every GitHub
 release, so its entries mirror the published release notes.
 
+## [1.0.147] - 2026-12-07
+
+- ci: script de poda de ramas (#459) ([#471](https://github.com/svg153/copilot-model-router/pull/471))
+- CSP sin unsafe-inline con hashes SHA-256 (#464) ([#473](https://github.com/svg153/copilot-model-router/pull/473))
+
 ## [1.0.146] - 2026-12-07
 
 - refactor: dividir routing-core.mjs en modulos por dominio ([#458](https://github.com/svg153/copilot-model-router/pull/458))
