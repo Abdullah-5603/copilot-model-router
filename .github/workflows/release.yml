@@ -97,6 +97,13 @@ jobs:
               exit 0
             fi
             echo "Push rejected — main advanced (attempt $attempt/3), retrying"
+            # Issue #496: back off 5s between attempts so a run whose pushes
+            # keep getting rejected does not fire a burst of failed pushes at
+            # origin in a tight loop. Skipped after the final attempt: there is
+            # no next attempt to wait for.
+            if [ "$attempt" -lt 3 ]; then
+              sleep 5
+            fi
             # Drop the local tag before retrying: reset --hard does not remove
             # tags, and the next attempt may compute the same NEXT. Also delete a
             # leftover REMOTE tag for the same version (stale residue from a
@@ -162,6 +169,11 @@ jobs:
               exit 0
             fi
             echo "Push rejected — main advanced (attempt $attempt/3), retrying"
+            # Issue #496: same 5s backoff between attempts as the bump step, so
+            # a CHANGELOG push race does not become a burst of failed pushes.
+            if [ "$attempt" -lt 3 ]; then
+              sleep 5
+            fi
           done
           echo "::error::CHANGELOG update push failed after 3 attempts (release v${NEXT} itself is published)"
           exit 1
@@ -245,6 +257,9 @@ jobs:
               echo "::error::bump-commit rollback push failed after 3 attempts (tag v${NEXT} removed; main still carries the bump)"
               exit 1
             fi
+            # Issue #496: 5s backoff before the next attempt. Attempt 3 exits
+            # above, so this only runs between real retries.
+            sleep 5
           done
           echo "::warning::release v${NEXT} was rolled back (tag deleted, bump commit reverted) because a post-bump step failed; re-run this workflow to retry the release"
 
