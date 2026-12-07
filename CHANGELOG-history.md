@@ -6,6 +6,11 @@ Histórico de las versiones anteriores a las que recoge [CHANGELOG.md](CHANGELOG
 Releases older than the ones listed in [CHANGELOG.md](CHANGELOG.md). `release.yml`
 moves the sections that drop out of that file here, unchanged.
 
+## [1.0.163] - 2026-12-07
+
+- refactor(scripts): unified structured parser for release notes and changelog ([#552](https://github.com/svg153/copilot-model-router/pull/552))
+- feat(ci): server startup performance gate (#544) ([#553](https://github.com/svg153/copilot-model-router/pull/553))
+
 ## [1.0.162] - 2026-12-07
 
 - No pull requests recorded in the release notes. See the [full diff](https://github.com/svg153/copilot-model-router/compare/v1.0.161...v1.0.162).
