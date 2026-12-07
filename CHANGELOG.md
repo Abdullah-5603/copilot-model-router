@@ -10,6 +10,10 @@ release, so its entries mirror the published release notes.
 
 Versiones anteriores / Older releases: [CHANGELOG-history.md](CHANGELOG-history.md).
 
+## [1.0.171] - 2026-12-07
+
+- No pull requests recorded in the release notes. See the [full diff](https://github.com/svg153/copilot-model-router/compare/v1.0.170...v1.0.171).
+
 ## [1.0.170] - 2026-12-07
 
 - docs(architecture): document body-strings.mjs contract and e2e flows 16-18 ([#574](https://github.com/svg153/copilot-model-router/pull/574))
@@ -37,8 +41,4 @@ Versiones anteriores / Older releases: [CHANGELOG-history.md](CHANGELOG-history.
 ## [1.0.167] - 2026-12-07
 
 - refactor: extract the body i18n HTML to renderer/body-strings.mjs (Closes #460) ([#508](https://github.com/svg153/copilot-model-router/pull/508))
-
-## [1.0.166] - 2026-12-07
-
-- docs: rotate CHANGELOG, keep the last 5 releases (Closes #463) ([#506](https://github.com/svg153/copilot-model-router/pull/506))
 
