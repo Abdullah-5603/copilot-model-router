@@ -10,6 +10,10 @@ release, so its entries mirror the published release notes.
 
 Versiones anteriores / Older releases: [CHANGELOG-history.md](CHANGELOG-history.md).
 
+## [1.0.169] - 2026-12-07
+
+- No pull requests recorded in the release notes. See the [full diff](https://github.com/svg153/copilot-model-router/compare/v1.0.168...v1.0.169).
+
 ## [1.0.168] - 2026-12-07
 
 - docs: corregir sección de seguridad del README (lock cross-process existe) ([#560](https://github.com/svg153/copilot-model-router/pull/560))
@@ -30,8 +34,4 @@ Versiones anteriores / Older releases: [CHANGELOG-history.md](CHANGELOG-history.
 ## [1.0.165] - 2026-12-07
 
 - chore: refresh model data snapshot ([#511](https://github.com/svg153/copilot-model-router/pull/511))
-
-## [1.0.164] - 2026-12-07
-
-- No pull requests recorded in the release notes. See the [full diff](https://github.com/svg153/copilot-model-router/compare/v1.0.163...v1.0.164).
 
