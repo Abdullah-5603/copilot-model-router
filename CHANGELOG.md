@@ -8,6 +8,10 @@ All notable changes to the model-router extension are documented here.
 This file is updated automatically by `release.yml` after every GitHub
 release, so its entries mirror the published release notes.
 
+## [1.0.155] - 2026-12-07
+
+- feat: JSDoc @typedef + checkJs for routing/ and persistence/ ([#513](https://github.com/svg153/copilot-model-router/pull/513))
+
 ## [1.0.154] - 2026-12-07
 
 - feat: centralizar variables de entorno (Closes #495) ([#507](https://github.com/svg153/copilot-model-router/pull/507))
