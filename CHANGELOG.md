@@ -10,6 +10,10 @@ release, so its entries mirror the published release notes.
 
 Versiones anteriores / Older releases: [CHANGELOG-history.md](CHANGELOG-history.md).
 
+## [1.0.174] - 2026-12-07
+
+- Raise coverage floors after round 18 re-measurement (#590) ([#599](https://github.com/svg153/copilot-model-router/pull/599))
+
 ## [1.0.173] - 2026-12-07
 
 - No pull requests recorded in the release notes. See the [full diff](https://github.com/svg153/copilot-model-router/compare/v1.0.172...v1.0.173).
@@ -39,8 +43,4 @@ Versiones anteriores / Older releases: [CHANGELOG-history.md](CHANGELOG-history.
 - test(renderer): unit tests for core-* pure-logic fragments ([#577](https://github.com/svg153/copilot-model-router/pull/577))
 - test: add SSE 503 backoff renderer flow (closes #572) ([#579](https://github.com/svg153/copilot-model-router/pull/579))
 - test: error hygiene regression test for 5xx response sanitization ([#581](https://github.com/svg153/copilot-model-router/pull/581))
-
-## [1.0.169] - 2026-12-07
-
-- No pull requests recorded in the release notes. See the [full diff](https://github.com/svg153/copilot-model-router/compare/v1.0.168...v1.0.169).
 
