@@ -6,6 +6,17 @@ Histórico de las versiones anteriores a las que recoge [CHANGELOG.md](CHANGELOG
 Releases older than the ones listed in [CHANGELOG.md](CHANGELOG.md). `release.yml`
 moves the sections that drop out of that file here, unchanged.
 
+## [1.0.172] - 2026-12-07
+
+- ci: add wall-time budget guard to e2e script ([#591](https://github.com/svg153/copilot-model-router/pull/591))
+- test: add direct unit tests for renderer-lazy (closes #585) ([#592](https://github.com/svg153/copilot-model-router/pull/592))
+- test: assert distinct initial PID in routing-conflict takeover ([#593](https://github.com/svg153/copilot-model-router/pull/593))
+- docs: replace obsolete audit retry loop with audit:retry workflow ([#594](https://github.com/svg153/copilot-model-router/pull/594))
+- test: add direct unit tests for core-dom and core-filter-ui ([#595](https://github.com/svg153/copilot-model-router/pull/595))
+- test: cover REQUEST_TIMEOUT_ERROR / REQUEST_TIMED_OUT with injected clock ([#596](https://github.com/svg153/copilot-model-router/pull/596))
+- docs: add commands table to README (bilingual, #589) ([#597](https://github.com/svg153/copilot-model-router/pull/597))
+- docs(server): sync 412 conflict contract with routing-lock behavior ([#598](https://github.com/svg153/copilot-model-router/pull/598))
+
 ## [1.0.171] - 2026-12-07
 
 - No pull requests recorded in the release notes. See the [full diff](https://github.com/svg153/copilot-model-router/compare/v1.0.170...v1.0.171).

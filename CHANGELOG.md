@@ -10,6 +10,15 @@ release, so its entries mirror the published release notes.
 
 Versiones anteriores / Older releases: [CHANGELOG-history.md](CHANGELOG-history.md).
 
+## [1.0.177] - 2026-12-07
+
+- docs(server): remove ghost health/ comment in routes.mjs ([#626](https://github.com/svg153/copilot-model-router/pull/626))
+- docs(e2e): document E2E_TIMEOUT_MS env var ([#627](https://github.com/svg153/copilot-model-router/pull/627))
+- test(server): direct unit tests for tokenMatches ([#623](https://github.com/svg153/copilot-model-router/pull/623))
+- test(scripts): cover run-tests-isolated.mjs ([#625](https://github.com/svg153/copilot-model-router/pull/625))
+- test(server): cover MAX_BODY_BYTES / readBody rejection path ([#629](https://github.com/svg153/copilot-model-router/pull/629))
+- docs(ci): fix obsolete 88/84/82 coverage floor comments ([#624](https://github.com/svg153/copilot-model-router/pull/624))
+
 ## [1.0.176] - 2026-12-07
 
 - No pull requests recorded in the release notes. See the [full diff](https://github.com/svg153/copilot-model-router/compare/v1.0.175...v1.0.176).
@@ -31,15 +40,4 @@ Versiones anteriores / Older releases: [CHANGELOG-history.md](CHANGELOG-history.
 ## [1.0.173] - 2026-12-07
 
 - No pull requests recorded in the release notes. See the [full diff](https://github.com/svg153/copilot-model-router/compare/v1.0.172...v1.0.173).
-
-## [1.0.172] - 2026-12-07
-
-- ci: add wall-time budget guard to e2e script ([#591](https://github.com/svg153/copilot-model-router/pull/591))
-- test: add direct unit tests for renderer-lazy (closes #585) ([#592](https://github.com/svg153/copilot-model-router/pull/592))
-- test: assert distinct initial PID in routing-conflict takeover ([#593](https://github.com/svg153/copilot-model-router/pull/593))
-- docs: replace obsolete audit retry loop with audit:retry workflow ([#594](https://github.com/svg153/copilot-model-router/pull/594))
-- test: add direct unit tests for core-dom and core-filter-ui ([#595](https://github.com/svg153/copilot-model-router/pull/595))
-- test: cover REQUEST_TIMEOUT_ERROR / REQUEST_TIMED_OUT with injected clock ([#596](https://github.com/svg153/copilot-model-router/pull/596))
-- docs: add commands table to README (bilingual, #589) ([#597](https://github.com/svg153/copilot-model-router/pull/597))
-- docs(server): sync 412 conflict contract with routing-lock behavior ([#598](https://github.com/svg153/copilot-model-router/pull/598))
 
