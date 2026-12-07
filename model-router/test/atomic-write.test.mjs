@@ -91,18 +91,23 @@ test("the source uses writeAtomic and no fixed ${target}.tmp path remains", () =
     // Issue #198 hardening: the fs-failure seam must stay gated behind the explicit env
     // flag, otherwise a direct importer of atomic-write.mjs could arm failures in a real
     // runtime. Pinned here so the split #209 refactor cannot silently drop the gate.
-    assert.match(aw, /COPILOT_ROUTER_FS_INJECTION\s*===\s*"1"/, "the fs-injection gate reads the env flag");
+    // Issue #495: the gate's env reads live in routing/env.mjs; atomic-write.mjs must keep
+    // going through them.
+    const env = readFileSync(join(here, "..", "routing", "env.mjs"), "utf8");
+    assert.match(aw, /from "\.\.\/routing\/env\.mjs"/, "atomic-write.mjs reads its gates from routing/env.mjs");
+    assert.match(env, /COPILOT_ROUTER_FS_INJECTION\s*===\s*"1"/, "the fs-injection gate reads the env flag");
     // Issue #462 double gate: the seam ALSO requires NODE_ENV === "test".
     assert.match(
-        aw,
-        /fsInjectionEnabled[\s\S]*?NODE_ENV\s*===\s*"test"/,
+        env,
+        /function fsInjectionEnabled[\s\S]*?NODE_ENV\s*===\s*"test"/,
         "the fs-injection gate also checks NODE_ENV === 'test' (#462)"
     );
     assert.match(
-        aw,
-        /fsyncRequested[\s\S]*?NODE_ENV\s*===\s*"test"/,
+        env,
+        /function fsyncEnabled[\s\S]*?NODE_ENV\s*===\s*"test"/,
         "the fsync gate also checks NODE_ENV === 'test' (#462)"
     );
+    assert.match(aw, /function fsyncRequested\(\) \{\s*return fsyncFlag\(\);/, "fsyncRequested delegates to the env gate");
     assert.match(
         aw,
         /export function injectFsFailure[\s\S]*?if \(!fsInjectionEnabled\(\)\) return;/,

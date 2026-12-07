@@ -32,6 +32,7 @@ import { createPersistence } from "./server/persistence.mjs";
 import { createRequestHandler } from "./server/routes.mjs";
 import { computeInlineHashesLater } from "./server/renderer-lazy.mjs";
 import { createStartupProfiler } from "./server/profile.mjs";
+import { warnEnvProblems } from "./routing/env.mjs";
 
 // Issue #278: anti slow-client. The loopback server had zero timeout handling:
 // a stalled client could hold a connection (and, worse, an in-flight handler
@@ -84,6 +85,8 @@ export { debugStacksEnabled, formatErrorForLog, redactToken, scrubPaths };
  *   overrides (issue #278) tune the anti slow-client limits for tests.
  */
 export async function startServer(deps) {
+    // Issue #495: say once when COPILOT_HOME is unset or a variable has a bad value.
+    warnEnvProblems();
     // Issue #309: opt-in boot-stage timings (COPILOT_ROUTER_PROFILE_STARTUP=1).
     // No-ops unless the flag is set when this call starts, so the production
     // boot path pays nothing but a falsy check.

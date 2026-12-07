@@ -157,3 +157,29 @@ Cada rol y subagente puede tener una lista de modelos secundarios (`fallback`). 
   }
 }
 ```
+
+## 5. Environment variables / Variables de entorno
+
+Every variable the router reads is declared in `ENV_SCHEMA` in
+`model-router/routing/env.mjs`, which is the only file under `model-router/` that
+touches `process.env`. A variable that is unset or empty uses its default.
+`COPILOT_HOME` is critical: when it is unset, the server logs one warning at startup
+(`console.warn`) and uses the default. A bad `COPILOT_ROUTER_TMP_GC_MS` logs a
+warning too.
+
+Cada variable que lee el router está declarada en `ENV_SCHEMA`, en
+`model-router/routing/env.mjs`, el único fichero de `model-router/` que toca
+`process.env`. Una variable ausente o vacía usa su valor por defecto. `COPILOT_HOME`
+es crítica: si no está definida, el servidor escribe un aviso al arrancar
+(`console.warn`) y usa el valor por defecto. Un `COPILOT_ROUTER_TMP_GC_MS` inválido
+también avisa.
+
+| Variable | Default | Effect / Efecto |
+| --- | --- | --- |
+| `COPILOT_HOME` (critical) | `~/.copilot` | Copilot home; `routing.json` and `routers/` live under it / Directorio de Copilot; ahí viven `routing.json` y `routers/` |
+| `MODEL_ROUTER_PROVIDER_ID` | empty / vacío | Default external provider id / Id del proveedor externo por defecto |
+| `MODEL_ROUTER_PROVIDER_LABEL` | empty / vacío | Display name for that provider / Nombre visible de ese proveedor |
+| `MODEL_ROUTER_DEBUG_STACK` | unset / sin definir | `1` keeps full stacks in the local error log / `1` conserva el stack completo en el log local |
+| `COPILOT_ROUTER_PROFILE_STARTUP` | unset / sin definir | `1` turns on startup profiling / `1` activa el perfilado de arranque |
+| `COPILOT_ROUTER_TMP_GC_MS` | built-in age / edad interna | Minimum age in ms before an orphaned `.tmp` is collected / Edad mínima en ms para recoger un `.tmp` huérfano |
+| `COPILOT_ROUTER_FS_INJECTION`, `COPILOT_ROUTER_FSYNC` | unset / sin definir | Test seams: `1` plus `NODE_ENV=test` / Seams de test: `1` más `NODE_ENV=test` |

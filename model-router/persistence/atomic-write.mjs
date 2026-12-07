@@ -8,6 +8,7 @@
 // arm one failure per call site.
 
 import { open, rename, unlink, writeFile } from "node:fs/promises";
+import { fsInjectionEnabled as fsInjectionFlag, fsyncEnabled as fsyncFlag } from "../routing/env.mjs";
 
 // Test-only fault-injection seam (issue #180). Production code never arms it:
 // `fsFail` stays null, every wrapped call falls through to the original fs
@@ -31,7 +32,7 @@ import { open, rename, unlink, writeFile } from "node:fs/promises";
 let fsFail = null;
 
 function fsInjectionEnabled() {
-    return process.env.COPILOT_ROUTER_FS_INJECTION === "1" && process.env.NODE_ENV === "test";
+    return fsInjectionFlag();
 }
 
 /** Arm a one-shot failure of `fsName` for the next call whose first string
@@ -114,7 +115,7 @@ export const fsUnlink = (...args) => maybeFail("unlink", args) ?? unlink(...args
 let tmpSeq = 0;
 
 function fsyncRequested() {
-    return process.env.COPILOT_ROUTER_FSYNC === "1" && process.env.NODE_ENV === "test";
+    return fsyncFlag();
 }
 
 export async function writeAtomic(target, data) {

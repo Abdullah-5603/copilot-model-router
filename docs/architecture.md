@@ -65,6 +65,8 @@ server) garantiza que no exista ciclo de importación.
   bajo `routing/`, manteniendo los mismos 49 nombres públicos y la función
   `normalizeRouterDoc` (pintada en disco por `client-error-contract.test.mjs`).
 - `routing/errors.mjs` — clase `ClientError` (30 líneas).
+- `routing/env.mjs` — única lectura de `process.env` bajo `model-router/`: `ENV_SCHEMA`
+  (defaults, variable crítica), accesores y aviso de arranque (#495).
 - `routing/constants.mjs` — constantes globales: COPILOT_HOME, PRICE_TIERS,
   EFFORT_LEVELS, MODEL_POLICIES, WORKFLOW_ROLES, BUILTIN_SUBAGENT_TYPES,
   DEFAULT_PROVIDER_LABELS, EXTERNAL_PROVIDER_* (70 líneas).

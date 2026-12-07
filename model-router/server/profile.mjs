@@ -13,9 +13,10 @@
 // the boot path.
 
 import { performance } from "node:perf_hooks";
+import { PROFILE_FLAG, profileStartupEnabled as profileStartupEnabledFromEnv } from "../routing/env.mjs";
 
 /** Environment flag that turns startup profiling on (exact value "1"). */
-export const PROFILE_FLAG = "COPILOT_ROUTER_PROFILE_STARTUP";
+export { PROFILE_FLAG };
 
 // Captured at import time: with server.mjs importing this module statically,
 // this is effectively "start of the server entry point's own evaluation", the
@@ -24,7 +25,7 @@ const MODULE_LOADED_AT = performance.now();
 
 /** True when COPILOT_ROUTER_PROFILE_STARTUP=1 is currently set. */
 export function profileStartupEnabled() {
-    return process.env[PROFILE_FLAG] === "1";
+    return profileStartupEnabledFromEnv();
 }
 
 /**
