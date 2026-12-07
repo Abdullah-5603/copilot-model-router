@@ -9,6 +9,7 @@ export const HERE = dirname(fileURLToPath(import.meta.url));
 export const REPO_ROOT = join(HERE, "..", "..", "..");
 export const SCRIPT = join(REPO_ROOT, "scripts", "check-release-integrity.mjs");
 export const CHANGELOG = join(REPO_ROOT, "CHANGELOG.md");
+export const CHANGELOG_HISTORY = join(REPO_ROOT, "CHANGELOG-history.md");
 
 export const REPO_ONLY_SKIP = existsSync(SCRIPT)
     ? false

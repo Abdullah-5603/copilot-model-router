@@ -30,7 +30,7 @@
 // remote (a stale/hand-made local tag) is reported as an orphan.
 
 import { execFileSync } from "node:child_process";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -530,7 +530,11 @@ export function checkReleaseIntegrity({
  * loudly.
  */
 export function collectReleaseIntegrityInput({ repoRoot = REPO_ROOT, changelogPath = DEFAULT_CHANGELOG } = {}) {
-    const changelogText = readFileSync(changelogPath, "utf8");
+    // Issue #463: releases older than the newest few live in CHANGELOG-history.md,
+    // next to the changelog; a version documented there counts as documented.
+    const historyPath = resolve(dirname(changelogPath), "CHANGELOG-history.md");
+    const changelogText = readFileSync(changelogPath, "utf8") +
+        (existsSync(historyPath) ? "\n" + readFileSync(historyPath, "utf8") : "");
     const records = readReleaseRecords(repoRoot);
     const tagVersions = readTagVersions(repoRoot);
     const tagShas = readTagCommitShas(repoRoot);

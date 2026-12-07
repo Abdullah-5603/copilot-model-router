@@ -270,7 +270,7 @@ release: `docs/**`, `.github/workflows/**`, the READMEs, `CHANGELOG.md` and
 `.software-factory/**` are all outside the trigger paths. The recursion guard
 holds after the paths were widened: the automatic version-bump commit touches
 only `package.json` and `package-lock.json` at the repo root and the CHANGELOG
-commit only `CHANGELOG.md`, none under a trigger path — and both commit
+commit only `CHANGELOG.md` and `CHANGELOG-history.md`, none under a trigger path — and both commit
 messages carry `[skip ci]` as belt and braces for workflows without path
 filters. Since issue #515 the bump step also rewrites the two version fields
 in `package-lock.json` (dependency resolutions untouched) so the lock never
@@ -287,7 +287,7 @@ deliberada: `docs/**`, `.github/workflows/**`, los README, `CHANGELOG.md` y
 `.software-factory/**` quedan fuera de los paths de disparo. El guard de
 recursión sigue intacto tras ampliar los paths: el commit automático de bump
 de versión solo toca `package.json` y `package-lock.json` en la raíz del repo
-y el commit del CHANGELOG solo `CHANGELOG.md`, ninguno bajo un path de
+y el commit del CHANGELOG solo `CHANGELOG.md` y `CHANGELOG-history.md`, ninguno bajo un path de
 disparo — y ambos mensajes llevan `[skip ci]` como doble garantía para los
 workflows sin filtro de paths. Desde la issue #515 el paso de bump también
 reescribe los dos campos de versión de `package-lock.json` (las resoluciones

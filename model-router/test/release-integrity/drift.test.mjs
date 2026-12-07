@@ -5,7 +5,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import { REPO_ONLY_SKIP, REPO_ROOT, CHANGELOG, repoHistoryState, makeReleaseRepo, gitFixture } from "./helpers.mjs";
+import { REPO_ONLY_SKIP, REPO_ROOT, CHANGELOG, CHANGELOG_HISTORY, repoHistoryState, makeReleaseRepo, gitFixture } from "./helpers.mjs";
 import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 
@@ -101,9 +101,9 @@ test("KNOWN_DRIFT entries are bound to a real bump commit (issue #232)", { skip:
     }
 });
 
-test("KNOWN_DRIFT baseline is documented in CHANGELOG.md", { skip: REPO_ONLY_SKIP }, async () => {
+test("KNOWN_DRIFT baseline is documented in CHANGELOG.md or CHANGELOG-history.md", { skip: REPO_ONLY_SKIP }, async () => {
     const { KNOWN_DRIFT, parseChangelogVersions } = await import("../../../scripts/check-release-integrity.mjs");
-    const sections = parseChangelogVersions(readFileSync(CHANGELOG, "utf8"));
+    const sections = parseChangelogVersions(readFileSync(CHANGELOG, "utf8") + "\n" + readFileSync(CHANGELOG_HISTORY, "utf8"));
     for (const version of Object.keys(KNOWN_DRIFT)) {
         assert.ok(sections.has(version), `exempted ${version} must have a documented CHANGELOG section`);
     }
