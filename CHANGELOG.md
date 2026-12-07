@@ -10,6 +10,16 @@ release, so its entries mirror the published release notes.
 
 Versiones anteriores / Older releases: [CHANGELOG-history.md](CHANGELOG-history.md).
 
+## [1.0.175] - 2026-12-07
+
+- fix: correct obsolete engines comments in workflow comments (>=20 -> >=22) ([#607](https://github.com/svg153/copilot-model-router/pull/607))
+- test: replace source-regex assertion with behavioral rename checks (#600) ([#608](https://github.com/svg153/copilot-model-router/pull/608))
+- test: add direct unit tests for undo-commands.mjs ([#609](https://github.com/svg153/copilot-model-router/pull/609))
+- test: add direct unit tests for persistence leaf modules (#602) ([#610](https://github.com/svg153/copilot-model-router/pull/610))
+- test: cover run-tests.mjs NODE_ENV injection and smoke.mjs gate ([#611](https://github.com/svg153/copilot-model-router/pull/611))
+- docs: document MODEL_ROUTER_DATA_OUT in configuration.md env vars table ([#612](https://github.com/svg153/copilot-model-router/pull/612))
+- test(install): cover backup/restore in CI and fix cross-platform path ([#613](https://github.com/svg153/copilot-model-router/pull/613))
+
 ## [1.0.174] - 2026-12-07
 
 - Raise coverage floors after round 18 re-measurement (#590) ([#599](https://github.com/svg153/copilot-model-router/pull/599))
@@ -32,15 +42,4 @@ Versiones anteriores / Older releases: [CHANGELOG-history.md](CHANGELOG-history.
 ## [1.0.171] - 2026-12-07
 
 - No pull requests recorded in the release notes. See the [full diff](https://github.com/svg153/copilot-model-router/compare/v1.0.170...v1.0.171).
-
-## [1.0.170] - 2026-12-07
-
-- docs(architecture): document body-strings.mjs contract and e2e flows 16-18 ([#574](https://github.com/svg153/copilot-model-router/pull/574))
-- docs: add troubleshooting guide with common failure modes (Closes #573) ([#580](https://github.com/svg153/copilot-model-router/pull/580))
-- chore: raise Dependabot open-pull-requests-limit from 5 to 10 ([#578](https://github.com/svg153/copilot-model-router/pull/578))
-- Extract npm audit retry loop into testable script with unit tests ([#576](https://github.com/svg153/copilot-model-router/pull/576))
-- test: process-level 412 conflict integration tests (#569) ([#575](https://github.com/svg153/copilot-model-router/pull/575))
-- test(renderer): unit tests for core-* pure-logic fragments ([#577](https://github.com/svg153/copilot-model-router/pull/577))
-- test: add SSE 503 backoff renderer flow (closes #572) ([#579](https://github.com/svg153/copilot-model-router/pull/579))
-- test: error hygiene regression test for 5xx response sanitization ([#581](https://github.com/svg153/copilot-model-router/pull/581))
 

@@ -6,6 +6,17 @@ Histórico de las versiones anteriores a las que recoge [CHANGELOG.md](CHANGELOG
 Releases older than the ones listed in [CHANGELOG.md](CHANGELOG.md). `release.yml`
 moves the sections that drop out of that file here, unchanged.
 
+## [1.0.170] - 2026-12-07
+
+- docs(architecture): document body-strings.mjs contract and e2e flows 16-18 ([#574](https://github.com/svg153/copilot-model-router/pull/574))
+- docs: add troubleshooting guide with common failure modes (Closes #573) ([#580](https://github.com/svg153/copilot-model-router/pull/580))
+- chore: raise Dependabot open-pull-requests-limit from 5 to 10 ([#578](https://github.com/svg153/copilot-model-router/pull/578))
+- Extract npm audit retry loop into testable script with unit tests ([#576](https://github.com/svg153/copilot-model-router/pull/576))
+- test: process-level 412 conflict integration tests (#569) ([#575](https://github.com/svg153/copilot-model-router/pull/575))
+- test(renderer): unit tests for core-* pure-logic fragments ([#577](https://github.com/svg153/copilot-model-router/pull/577))
+- test: add SSE 503 backoff renderer flow (closes #572) ([#579](https://github.com/svg153/copilot-model-router/pull/579))
+- test: error hygiene regression test for 5xx response sanitization ([#581](https://github.com/svg153/copilot-model-router/pull/581))
+
 ## [1.0.169] - 2026-12-07
 
 - No pull requests recorded in the release notes. See the [full diff](https://github.com/svg153/copilot-model-router/compare/v1.0.168...v1.0.169).
