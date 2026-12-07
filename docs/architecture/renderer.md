@@ -22,6 +22,8 @@ renderer/
 ├── client-routers.mjs      — ensamblador de CLIENT_ROUTERS
 ├── client-routers-core.mjs — pill de estado, bookkeeping undo, render de lista
 │                              (issue #470)
+├── body-strings.mjs        — HTML i18n de cada sección del body, una función por
+│                              sección (issue #460)
 └── body.mjs · catalog-filter.mjs · client-{actions,bench,catalog,core,guide,
     modal,routing,sse}.mjs · core-{dom,filter-ui,filtering,format,scoring,
     state}.mjs — resto de chunks del canvas
