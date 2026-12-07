@@ -10,6 +10,10 @@ release, so its entries mirror the published release notes.
 
 Versiones anteriores / Older releases: [CHANGELOG-history.md](CHANGELOG-history.md).
 
+## [1.0.179] - 2026-12-07
+
+- test(hygiene): add temp-dir cleanup to undo-commands tests ([#628](https://github.com/svg153/copilot-model-router/pull/628))
+
 ## [1.0.178] - 2026-12-07
 
 - ci: raise branch coverage floor to 85 (#619) ([#631](https://github.com/svg153/copilot-model-router/pull/631))
@@ -36,8 +40,4 @@ Versiones anteriores / Older releases: [CHANGELOG-history.md](CHANGELOG-history.
 - test: cover run-tests.mjs NODE_ENV injection and smoke.mjs gate ([#611](https://github.com/svg153/copilot-model-router/pull/611))
 - docs: document MODEL_ROUTER_DATA_OUT in configuration.md env vars table ([#612](https://github.com/svg153/copilot-model-router/pull/612))
 - test(install): cover backup/restore in CI and fix cross-platform path ([#613](https://github.com/svg153/copilot-model-router/pull/613))
-
-## [1.0.174] - 2026-12-07
-
-- Raise coverage floors after round 18 re-measurement (#590) ([#599](https://github.com/svg153/copilot-model-router/pull/599))
 
