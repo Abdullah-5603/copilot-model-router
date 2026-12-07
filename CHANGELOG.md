@@ -10,6 +10,10 @@ release, so its entries mirror the published release notes.
 
 Versiones anteriores / Older releases: [CHANGELOG-history.md](CHANGELOG-history.md).
 
+## [1.0.178] - 2026-12-07
+
+- ci: raise branch coverage floor to 85 (#619) ([#631](https://github.com/svg153/copilot-model-router/pull/631))
+
 ## [1.0.177] - 2026-12-07
 
 - docs(server): remove ghost health/ comment in routes.mjs ([#626](https://github.com/svg153/copilot-model-router/pull/626))
@@ -36,8 +40,4 @@ Versiones anteriores / Older releases: [CHANGELOG-history.md](CHANGELOG-history.
 ## [1.0.174] - 2026-12-07
 
 - Raise coverage floors after round 18 re-measurement (#590) ([#599](https://github.com/svg153/copilot-model-router/pull/599))
-
-## [1.0.173] - 2026-12-07
-
-- No pull requests recorded in the release notes. See the [full diff](https://github.com/svg153/copilot-model-router/compare/v1.0.172...v1.0.173).
 
