@@ -106,10 +106,60 @@ test("CLI rejects invalid tags and missing arguments with exit 1", { skip: REPO_
     assert.match(noArgs.stderr, /usage/);
 });
 
-test("repo CHANGELOG.md is well formed: sections descending from package.json version", { skip: REPO_ONLY_SKIP }, async () => {
+test("rotateSections keeps the newest sections and moves the rest, unchanged, to the history", { skip: REPO_ONLY_SKIP }, async () => {
+    const { rotateSections, splitSections } = await import("../../scripts/update-changelog.mjs");
+    const sec = (v) => `## [1.0.${v}] - 2026-12-0${v}\n\n- change ${v} ([#${v}](u))\n\n`;
+    const changelog = "# Changelog\n\nintro\n\n" + sec(4) + sec(3) + sec(2) + sec(1);
+    const history = "# Changelog history\n\nintro\n\n" + sec(0);
+    const out = rotateSections(changelog, history, 2);
+    assert.equal(out.moved, 2);
+    assert.deepEqual([...out.changelog.matchAll(/^## \[([\d.]+)\]/gm)].map((m) => m[1]), ["1.0.4", "1.0.3"]);
+    assert.deepEqual([...out.history.matchAll(/^## \[([\d.]+)\]/gm)].map((m) => m[1]), ["1.0.2", "1.0.1", "1.0.0"]);
+    assert.ok(out.changelog.includes("[CHANGELOG-history.md](CHANGELOG-history.md)"), "changelog points to the history");
+    assert.equal(
+        splitSections(changelog).sections.join(""),
+        splitSections(out.changelog).sections.join("") + splitSections(out.history).sections.slice(0, 2).join(""),
+        "moved sections are byte-for-byte the originals",
+    );
+    const again = rotateSections(out.changelog, out.history, 2);
+    assert.equal(again.moved, 0);
+    assert.equal(again.changelog, out.changelog, "rotating again changes nothing");
+    assert.equal(again.history, out.history);
+});
+
+test("CLI rotates past the newest 5 releases into CHANGELOG-history.md and stays idempotent", { skip: REPO_ONLY_SKIP }, (t) => {
+    const dir = mkdtempSync(join(tmpdir(), "upd-changelog-rotate-"));
+    t.after(() => rmSync(dir, { recursive: true, force: true }));
+    const bodyFile = join(dir, "notes.md");
+    const changelog = join(dir, "CHANGELOG.md");
+    const history = join(dir, "CHANGELOG-history.md");
+    writeFileSync(bodyFile, SAMPLE_BODY, "utf8");
+    const release = (n) => spawnSync(process.execPath, [
+        SCRIPT, "--tag", `v1.0.${n}`, "--date", "2026-12-05", "--body-file", bodyFile, "--changelog", changelog,
+    ], { cwd: REPO_ROOT, encoding: "utf8" });
+
+    for (let n = 1; n <= 7; n++) assert.equal(release(n).status, 0);
+    const versions = (file) => [...readFileSync(file, "utf8").matchAll(/^## \[([\d.]+)\]/gm)].map((m) => m[1]);
+    assert.deepEqual(versions(changelog), ["1.0.7", "1.0.6", "1.0.5", "1.0.4", "1.0.3"]);
+    assert.deepEqual(versions(history), ["1.0.2", "1.0.1"]);
+
+    const before = [readFileSync(changelog, "utf8"), readFileSync(history, "utf8")];
+    const rerun = release(1);
+    assert.equal(rerun.status, 0, rerun.stderr);
+    assert.match(rerun.stdout, /unchanged/, "a version that was rotated out still counts as documented");
+    assert.deepEqual([readFileSync(changelog, "utf8"), readFileSync(history, "utf8")], before);
+});
+
+test("repo CHANGELOG.md keeps the newest releases and CHANGELOG-history.md the rest, descending from package.json version", { skip: REPO_ONLY_SKIP }, async () => {
+    const { KEEP_RELEASES } = await import("../../scripts/update-changelog.mjs");
     const changelog = readFileSync(join(REPO_ROOT, "CHANGELOG.md"), "utf8");
+    const history = readFileSync(join(REPO_ROOT, "CHANGELOG-history.md"), "utf8");
     const pkg = JSON.parse(readFileSync(join(REPO_ROOT, "package.json"), "utf8"));
-    const versions = [...changelog.matchAll(/^## \[(\d+\.\d+\.\d+)\]/gm)].map((m) => m[1]);
+    const headings = (text) => [...text.matchAll(/^## \[(\d+\.\d+\.\d+)\]/gm)].map((m) => m[1]);
+    const recent = headings(changelog);
+    assert.ok(recent.length <= KEEP_RELEASES, `CHANGELOG.md holds at most ${KEEP_RELEASES} releases, got ${recent.length}`);
+    assert.ok(Buffer.byteLength(changelog) < 15 * 1024, "CHANGELOG.md stays under 15 KB");
+    const versions = [...recent, ...headings(history)];
     assert.ok(versions.length >= 46, `expected at least 46 version sections, got ${versions.length}`);
     assert.equal(versions[0], pkg.version, "top section is the current release");
     const asNum = (v) => v.split(".").map(Number);
@@ -119,4 +169,5 @@ test("repo CHANGELOG.md is well formed: sections descending from package.json ve
         assert.ok(cmp > 0, `sections must descend: ${versions[i - 1]} before ${versions[i]}`);
     }
     assert.ok(/^# Changelog/m.test(changelog));
+    assert.ok(/^# Changelog history/m.test(history));
 });

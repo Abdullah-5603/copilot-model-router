@@ -9,8 +9,8 @@
 # Recursion guard: this workflow only fires for paths under model-router/** and
 # scripts/**, while the version-bump commit below touches only package.json and
 # package-lock.json at the repo root and the CHANGELOG commit only touches
-# CHANGELOG.md — none of them is under a trigger path, so no push can
-# retrigger a release. The [skip ci]
+# CHANGELOG.md and CHANGELOG-history.md — none of them is under a trigger path,
+# so no push can retrigger a release. The [skip ci]
 # marker in those messages is belt and braces for pathless workflows (test.yml).
 # The release-trigger policy is documented in docs/testing-ci.md section 7.
 name: Release
@@ -155,7 +155,9 @@ jobs:
         # tip before prepending the new section. The commit message carries
         # [skip ci] on purpose: test.yml runs on every push to main (and
         # refresh-data on its own paths), and a docs-only changelog commit
-        # must not retrigger them.
+        # must not retrigger them. Issue #463: the script keeps the newest 5
+        # releases in CHANGELOG.md and moves the older ones to
+        # CHANGELOG-history.md, so both files are committed.
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           NEXT: ${{ steps.bump.outputs.version }}
@@ -167,11 +169,11 @@ jobs:
             git reset --hard origin/main
             gh release view "v${NEXT}" --json body -q .body > release-notes.md
             node scripts/update-changelog.mjs --tag "v${NEXT}" --body-file release-notes.md
-            if git diff --quiet -- CHANGELOG.md; then
+            if git diff --quiet -- CHANGELOG.md CHANGELOG-history.md; then
               echo "CHANGELOG.md already documents v${NEXT} — nothing to commit"
               exit 0
             fi
-            git add CHANGELOG.md
+            git add CHANGELOG.md CHANGELOG-history.md
             git commit -m "docs: update CHANGELOG for v${NEXT} [skip ci]"
             if git push origin HEAD:main; then
               echo "CHANGELOG.md updated on main for v${NEXT}"

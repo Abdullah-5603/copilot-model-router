@@ -255,13 +255,15 @@ cd release
 `--repo` hace la descarga independiente del directorio de trabajo: funciona
 fuera de un clone y nunca resuelve el repo equivocado.
 
-El histórico completo de versiones está en [CHANGELOG.md](CHANGELOG.md): `release.yml`
+El histórico de versiones está en [CHANGELOG.md](CHANGELOG.md): `release.yml`
 añade automáticamente la sección de cada release nuevo con un commit a `main` marcado
-`[skip ci]` (para no re-disparar los workflows de CI).
+`[skip ci]` (para no re-disparar los workflows de CI). `CHANGELOG.md` conserva solo las
+5 últimas versiones; las anteriores están en [CHANGELOG-history.md](CHANGELOG-history.md).
 
-*EN:* The full version history lives in [`CHANGELOG.md`](CHANGELOG.md), kept in sync
+*EN:* The version history lives in [`CHANGELOG.md`](CHANGELOG.md), kept in sync
 automatically: after every release, `release.yml` prepends the new section and commits
-it to `main` with a `[skip ci]` message so CI is not retriggered.
+it to `main` with a `[skip ci]` message so CI is not retriggered. `CHANGELOG.md` keeps
+only the 5 newest releases; older ones are in [`CHANGELOG-history.md`](CHANGELOG-history.md).
 
 Si un paso posterior al bump falla, la misma workflow revierte la release entera:
 borra tag y release y **revierte el commit de bump con `git revert`** — nunca
