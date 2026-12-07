@@ -8,6 +8,11 @@ All notable changes to the model-router extension are documented here.
 This file is updated automatically by `release.yml` after every GitHub
 release, so its entries mirror the published release notes.
 
+## [1.0.157] - 2026-12-07
+
+- test: add npm run test:isolated (one process per test file) ([#532](https://github.com/svg153/copilot-model-router/pull/532))
+- Expand checkJs typecheck scope to model-router/server/ ([#533](https://github.com/svg153/copilot-model-router/pull/533))
+
 ## [1.0.156] - 2026-12-07
 
 - docs: sync README ES/EN doc tables post round 13 ([#529](https://github.com/svg153/copilot-model-router/pull/529))
