@@ -8,6 +8,15 @@ All notable changes to the model-router extension are documented here.
 This file is updated automatically by `release.yml` after every GitHub
 release, so its entries mirror the published release notes.
 
+## [1.0.154] - 2026-12-07
+
+- feat: centralizar variables de entorno (Closes #495) ([#507](https://github.com/svg153/copilot-model-router/pull/507))
+- docs: document new Function() pattern (Closes #497) ([#502](https://github.com/svg153/copilot-model-router/pull/502))
+- ci: sleep between retries (Closes #496) ([#503](https://github.com/svg153/copilot-model-router/pull/503))
+- docs: split architecture.md into thematic files (Closes #498) ([#504](https://github.com/svg153/copilot-model-router/pull/504))
+- refactor: consolidate renderer client-* modules (Closes #500) ([#509](https://github.com/svg153/copilot-model-router/pull/509))
+- test: add SDK contract tests ([#510](https://github.com/svg153/copilot-model-router/pull/510))
+
 ## [1.0.153] - 2026-12-07
 
 - No pull requests recorded in the release notes. See the [full diff](https://github.com/svg153/copilot-model-router/compare/v1.0.151...v1.0.153).
