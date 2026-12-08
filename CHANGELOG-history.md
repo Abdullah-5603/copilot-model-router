@@ -6,6 +6,10 @@ Histórico de las versiones anteriores a las que recoge [CHANGELOG.md](CHANGELOG
 Releases older than the ones listed in [CHANGELOG.md](CHANGELOG.md). `release.yml`
 moves the sections that drop out of that file here, unchanged.
 
+## [1.0.178] - 2026-12-07
+
+- ci: raise branch coverage floor to 85 (#619) ([#631](https://github.com/svg153/copilot-model-router/pull/631))
+
 ## [1.0.177] - 2026-12-07
 
 - docs(server): remove ghost health/ comment in routes.mjs ([#626](https://github.com/svg153/copilot-model-router/pull/626))
