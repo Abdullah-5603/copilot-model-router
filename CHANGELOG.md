@@ -10,6 +10,15 @@ release, so its entries mirror the published release notes.
 
 Versiones anteriores / Older releases: [CHANGELOG-history.md](CHANGELOG-history.md).
 
+## [1.0.184] - 2026-12-08
+
+- chore: pin Node runtime for local dev via .nvmrc (#738) ([#740](https://github.com/svg153/copilot-model-router/pull/740))
+- fix(test): quote the test glob so Node 22 runners work (#734) ([#741](https://github.com/svg153/copilot-model-router/pull/741))
+- chore: refresh model data snapshot ([#614](https://github.com/svg153/copilot-model-router/pull/614))
+- a11y(renderer): tablist con roving tabindex y teclado en la guía del cliente (#737) ([#742](https://github.com/svg153/copilot-model-router/pull/742))
+- perf(tests): parallelize isolated test runner with bounded worker pool (#735) ([#743](https://github.com/svg153/copilot-model-router/pull/743))
+- feat: per-router JSON export/import with strict validation (#736) ([#744](https://github.com/svg153/copilot-model-router/pull/744))
+
 ## [1.0.183] - 2026-12-08
 
 - fix(core): canonicalize no colapsa referencias compartidas no-ciclicas ([#732](https://github.com/svg153/copilot-model-router/pull/732))
@@ -72,8 +81,4 @@ Versiones anteriores / Older releases: [CHANGELOG-history.md](CHANGELOG-history.
 - test: add aggregated e2e:all script (smoke + e2e + renderer flows) ([#645](https://github.com/svg153/copilot-model-router/pull/645))
 - ci: surface coverage gate margins and warn under 2pt (#633) ([#646](https://github.com/svg153/copilot-model-router/pull/646))
 - ci: batch auto-releases per merge window ([#647](https://github.com/svg153/copilot-model-router/pull/647))
-
-## [1.0.179] - 2026-12-07
-
-- test(hygiene): add temp-dir cleanup to undo-commands tests ([#628](https://github.com/svg153/copilot-model-router/pull/628))
 
