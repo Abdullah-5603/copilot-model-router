@@ -512,6 +512,7 @@ function renderAll() {
   renderFilterBanner();
   renderRecommendations();
   renderProfile();
+  renderCostEstimate();
   renderScatter();
   renderBenchTable();
   renderBenchMeta();
