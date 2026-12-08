@@ -6,6 +6,15 @@ Histórico de las versiones anteriores a las que recoge [CHANGELOG.md](CHANGELOG
 Releases older than the ones listed in [CHANGELOG.md](CHANGELOG.md). `release.yml`
 moves the sections that drop out of that file here, unchanged.
 
+## [1.0.177] - 2026-12-07
+
+- docs(server): remove ghost health/ comment in routes.mjs ([#626](https://github.com/svg153/copilot-model-router/pull/626))
+- docs(e2e): document E2E_TIMEOUT_MS env var ([#627](https://github.com/svg153/copilot-model-router/pull/627))
+- test(server): direct unit tests for tokenMatches ([#623](https://github.com/svg153/copilot-model-router/pull/623))
+- test(scripts): cover run-tests-isolated.mjs ([#625](https://github.com/svg153/copilot-model-router/pull/625))
+- test(server): cover MAX_BODY_BYTES / readBody rejection path ([#629](https://github.com/svg153/copilot-model-router/pull/629))
+- docs(ci): fix obsolete 88/84/82 coverage floor comments ([#624](https://github.com/svg153/copilot-model-router/pull/624))
+
 ## [1.0.176] - 2026-12-07
 
 - No pull requests recorded in the release notes. See the [full diff](https://github.com/svg153/copilot-model-router/compare/v1.0.175...v1.0.176).
