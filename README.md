@@ -136,7 +136,10 @@ por fichero) y se administran desde la pestaña **Routers** del canvas.
   conocida en vez de avanzar en silencio con datos dudosos. En el caso de guardar,
   además la lista se sincroniza con el router canónico que devuelve la propia
   respuesta de guardado, así que el router recién guardado se ve aunque el refresco
-  falle (issue #121).
+  falle (issue #121). Antes de escribir, el botón pide un dry-run a
+  `GET /routers/apply-preview` y muestra un modal con el diff por rol (de → a), el
+  router activo y los ids sin confirmar; nada se persiste hasta confirmar (issue
+  #772).
 - **Switching `auto` + decisor explícito**: si el router usa `switching: "auto"`, el
   workflow *plan-then-execute* consulta en cada etapa a un modelo barato (el rol
   `execute`) con un prompt de decisión estricta en JSON; la ruta elegida fija el
@@ -497,6 +500,21 @@ los routers ya escritos vuelven a su estado previo, se descartan los niveles de
 **Deshacer** que empujó esa ejecución y el fallo responde un `400` curado
 (`bulk-router-profile-write-failed`), nunca `500`. `routing.json` no se toca.
 
+Preview antes de aplicar un router (`GET /routers/apply-preview`, issue #772):
+pulsar *Aplicar router* ya no escribe directamente — el canvas pide primero un
+dry-run al servidor y enseña un modal de diff antes de confirmar (mismo patrón
+que el preview de import de #747). El endpoint compone en memoria el mismo
+pipeline que ejecutaría `saveRouting` (`applyRouterPatch` →
+`assertValidModelPins` → `mergeRouting` → `normalizeRoutingModels`) y responde
+`{ preview, name, before, routing, diff, unresolved, matched }`: el routing
+resultante y el diff por rol más el router activo. Sin `name` previsualiza el
+primer router del registro; un nombre inexistente responde `404`
+(`router-not-found`) — a diferencia del `400` del POST, aquí es una lectura — y
+un registro vacío `400` (`no-routers-to-apply`). El preview no toma lock, no
+escribe snapshot ni backup, lee el catálogo con `refresh: false` y deja
+`routing.json` intacto; el aviso de cambios sin guardar (#119) vive ahora dentro
+de este mismo modal.
+
 Renombrar un router existente (`POST /routers/save` con `originalName`, issue
 #146) borra el fichero anterior en vez de dejarlo huérfano: ambos nombres se
 validan con el mismo regex que cualquier guardado antes de cualquier
@@ -597,6 +615,20 @@ snapshot/rollback pattern as `POST /routers/import`): routers already written ar
 restored to their previous state, the **Undo** levels this run pushed are dropped,
 and the failure replies a curated `400` (`bulk-router-profile-write-failed`), never
 `500`. `routing.json` is untouched.
+
+EN: Preview before applying a router (`GET /routers/apply-preview`, issue #772):
+clicking *Apply router* no longer writes directly — the canvas first asks the
+server for a dry run and shows a diff modal before confirming (same pattern as
+the #747 import preview). The endpoint composes in memory the same pipeline
+`saveRouting` would run (`applyRouterPatch` → `assertValidModelPins` →
+`mergeRouting` → `normalizeRoutingModels`) and replies `{ preview, name, before,
+routing, diff, unresolved, matched }`: the resulting routing plus the per-role
+and active-router diff. Without `name` it previews the first router of the
+registry; an unknown name replies `404` (`router-not-found`) — unlike the POST's
+`400`, this one is a read — and an empty registry replies `400`
+(`no-routers-to-apply`). The preview takes no lock, writes no snapshot or
+backup, reads the catalog with `refresh: false` and leaves `routing.json`
+untouched; the unsaved-changes warning (#119) now lives inside this same modal.
 
 EN: Renaming an existing router (`POST /routers/save` with `originalName`, issue
 #146) removes the previous file instead of leaving it orphaned: both names are
