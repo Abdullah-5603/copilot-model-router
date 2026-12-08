@@ -6,6 +6,15 @@ Histórico de las versiones anteriores a las que recoge [CHANGELOG.md](CHANGELOG
 Releases older than the ones listed in [CHANGELOG.md](CHANGELOG.md). `release.yml`
 moves the sections that drop out of that file here, unchanged.
 
+## [1.0.183] - 2026-12-08
+
+- fix(core): canonicalize no colapsa referencias compartidas no-ciclicas ([#732](https://github.com/svg153/copilot-model-router/pull/732))
+- test(server): acotar el scanner de SERVER_CODES a server/ + modulos compartidos ([#728](https://github.com/svg153/copilot-model-router/pull/728))
+- fix(ci): document exact sse.mjs layering rule enforced by check-arch-sync ([#729](https://github.com/svg153/copilot-model-router/pull/729))
+- docs: add troubleshooting guide entry to client guide ([#730](https://github.com/svg153/copilot-model-router/pull/730))
+- test(e2e): cubrir la inyeccion de catalogo pre-resuelto en las rutas (#725) ([#731](https://github.com/svg153/copilot-model-router/pull/731))
+- perf(core): memoize stableContextKey with WeakMap ([#733](https://github.com/svg153/copilot-model-router/pull/733))
+
 ## [1.0.182] - 2026-12-08
 
 - fix(server): add code field to 412 responses for i18n mapping ([#692](https://github.com/svg153/copilot-model-router/pull/692))
