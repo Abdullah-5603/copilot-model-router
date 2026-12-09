@@ -10,6 +10,10 @@ release, so its entries mirror the published release notes.
 
 Versiones anteriores / Older releases: [CHANGELOG-history.md](CHANGELOG-history.md).
 
+## [1.0.189] - 2026-12-09
+
+- No pull requests recorded in the release notes.
+
 ## [1.0.188] - 2026-12-08
 
 - No pull requests recorded in the release notes.
@@ -32,13 +36,4 @@ Versiones anteriores / Older releases: [CHANGELOG-history.md](CHANGELOG-history.
 - feat(server): machine error codes for guards, 404 and vendor failures (#748) ([#753](https://github.com/svg153/copilot-model-router/pull/753))
 - test(e2e): dedicated error-path suite for import flows (#745) ([#752](https://github.com/svg153/copilot-model-router/pull/752))
 - fix(e2e): align 403 guard assertion with machine error codes (#757)
-
-## [1.0.184] - 2026-12-08
-
-- chore: pin Node runtime for local dev via .nvmrc (#738) ([#740](https://github.com/svg153/copilot-model-router/pull/740))
-- fix(test): quote the test glob so Node 22 runners work (#734) ([#741](https://github.com/svg153/copilot-model-router/pull/741))
-- chore: refresh model data snapshot ([#614](https://github.com/svg153/copilot-model-router/pull/614))
-- a11y(renderer): tablist con roving tabindex y teclado en la guía del cliente (#737) ([#742](https://github.com/svg153/copilot-model-router/pull/742))
-- perf(tests): parallelize isolated test runner with bounded worker pool (#735) ([#743](https://github.com/svg153/copilot-model-router/pull/743))
-- feat: per-router JSON export/import with strict validation (#736) ([#744](https://github.com/svg153/copilot-model-router/pull/744))
 
