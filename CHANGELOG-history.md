@@ -6,6 +6,17 @@ Histórico de las versiones anteriores a las que recoge [CHANGELOG.md](CHANGELOG
 Releases older than the ones listed in [CHANGELOG.md](CHANGELOG.md). `release.yml`
 moves the sections that drop out of that file here, unchanged.
 
+## [1.0.185] - 2026-12-08
+
+- feat(server): bulk export/import of routers with selection (#750) ([#759](https://github.com/svg153/copilot-model-router/pull/759))
+- feat(routers): import preview diff before confirming (#747) ([#758](https://github.com/svg153/copilot-model-router/pull/758))
+- feat(server): sliding-window rate limit for token POSTs (#751) ([#756](https://github.com/svg153/copilot-model-router/pull/756))
+- feat(renderer): router priority reorder with up/down buttons and persistence (#746) ([#755](https://github.com/svg153/copilot-model-router/pull/755))
+- a11y(renderer): focus trap and restore in modals (#749) ([#754](https://github.com/svg153/copilot-model-router/pull/754))
+- feat(server): machine error codes for guards, 404 and vendor failures (#748) ([#753](https://github.com/svg153/copilot-model-router/pull/753))
+- test(e2e): dedicated error-path suite for import flows (#745) ([#752](https://github.com/svg153/copilot-model-router/pull/752))
+- fix(e2e): align 403 guard assertion with machine error codes (#757)
+
 ## [1.0.184] - 2026-12-08
 
 - chore: pin Node runtime for local dev via .nvmrc (#738) ([#740](https://github.com/svg153/copilot-model-router/pull/740))
