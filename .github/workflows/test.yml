@@ -235,7 +235,7 @@ jobs:
         # #374 introduced the informational coverage summary; #403 turns it into
         # a gate: scripts/check-coverage.mjs runs the same unit suite with
         # --experimental-test-coverage and fails when the "all files" summary
-        # drops below the documented floors (lines 90 / branches 85 /
+        # drops below the documented floors (lines 91 / branches 85 /
         # functions 84 — see docs/testing-ci.md section 4). Still pinned to one
         # matrix leg (ubuntu + Node 22, like the other single-leg gates) so the
         # coverage rerun does not quadruple the job cost. Since #469 the script

@@ -28,7 +28,7 @@
 //      range-validated, so a malformed summary, a NaN reading or an override
 //      outside 0-100 can never silently pass the gate.
 //
-// Usage: node scripts/check-coverage.mjs [--lines 90] [--branches 85] [--functions 84]
+// Usage: node scripts/check-coverage.mjs [--lines 91] [--branches 85] [--functions 84]
 
 import { spawn } from "node:child_process";
 import { fileURLToPath } from "node:url";
@@ -56,8 +56,18 @@ import { appendFileSync } from "node:fs";
  *  86.74 on Node 26 (2026-12). The branch margin over the floor of 84 was
  *  +2.98 pts, clearing the issue's >=2-point-margin rule, so branches was
  *  raised 84 -> 85; the post-raise margin (86.98 - 85 = 1.98 pts) still
- *  passes the blocking Node 26 gate. */
-export const THRESHOLDS = { lines: 90, branches: 85, functions: 84 };
+ *  passes the blocking Node 26 gate.
+ *
+ *  Issue #860 re-measured (2026-12, three runtimes, two runs each, zero
+ *  variance between runs): Node 26.14 93.30 / 87.94 / 85.07, Node 24.15
+ *  93.31 / 87.98 / 85.18, Node 22.23 96.65 / 91.39 / 90.88 (lines / branches /
+ *  functions). Against the lowest reading (Node 26) only lines clears the
+ *  2-point cushion with room to raise (93.30 - 91 = 2.30 pts), so lines went
+ *  90 -> 91. Branches stays at 85 (raising to 86 would leave 1.94 pts) and
+ *  functions at 84 (the Node 26 reading fell from 86.74 at #619 to 85.07, so
+ *  its margin is already below the cushion and is surfaced by the #633
+ *  low-margin warning). */
+export const THRESHOLDS = { lines: 91, branches: 85, functions: 84 };
 
 /** #469: the test file whose persistence tests reproduce the #458/#469
  *  anomaly; the preflight probe runs it alone before the coverage run. */
