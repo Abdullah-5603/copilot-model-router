@@ -141,6 +141,10 @@ function renderRouters() {
       ].filter(Boolean));
       card.append(badges);
       if (router.description) card.append(el("p", { className: "sub", textContent: router.description }));
+      // Issue #858: la cadena de failover opt-in (#838) se ve en la tarjeta.
+      if (Array.isArray(router.fallbackOrder) && router.fallbackOrder.length) {
+        card.append(el("div", { className: "tiny muted", textContent: "failover: " + router.fallbackOrder.join(" → ") }));
+      }
       router.routes.forEach(function (route) {
         var bits = [];
         bits.push(el("div", { style: { display: "flex", gap: "6px", flexWrap: "wrap", marginTop: "4px" } }, [

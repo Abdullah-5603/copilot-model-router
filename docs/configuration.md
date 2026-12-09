@@ -180,6 +180,12 @@ actually served), `fallbackUsed`, and an `attempts` trail, and `policyProse` sta
 chain explicitly. Concurrent attempts onto the same provider are coalesced through the
 shared single-flight module (issue #836).
 
+Since issue #858 the router editor in the Routers tab has a **Failover (alternates)** field:
+comma-separated model ids, empty = no failover (the key is then not sent). Saving validates
+the ids like the route models (a bare id the catalog cannot confirm is rejected with
+`pins-unconfirmed` and nothing is written), and the router card lists the chain. Saving a
+router from the UI now keeps a `fallbackOrder` written by hand instead of dropping it.
+
 Un router puede activar una cadena de failover automático con `fallbackOrder` en
 `routing.json`. El default es ausente/vacío, lo que significa **sin failover**: el
 comportamiento no cambia salvo que se opte explícitamente. Si el proveedor fijado de una
@@ -189,6 +195,13 @@ reintentan. El failover nunca es silencioso: el resultado lleva `servedBy` (qué
 sirvió de verdad), `fallbackUsed` y una traza `attempts`, y `policyProse` declara la
 cadena explícitamente. Los intentos concurrentes sobre el mismo proveedor se
 coalescen mediante el módulo single-flight compartido (issue #836).
+
+Desde la issue #858 el editor de routers de la pestaña Routers tiene un campo **Failover
+(alternos)**: ids de modelo separados por coma, vacío = sin failover (entonces la clave no se
+envía). El guardado valida los ids como los modelos de ruta (un id sin prefijo que el catálogo
+no confirma se rechaza con `pins-unconfirmed` y no se escribe nada) y la tarjeta del router
+muestra la cadena. Guardar un router desde la UI ya conserva un `fallbackOrder` escrito a mano
+en vez de borrarlo.
 
 ## 5. Environment variables / Variables de entorno
 

@@ -28,7 +28,10 @@ function cloneRouterForEditor(router) {
         guidance: route.guidance || "",
         enforcement: route.enforcement === "required" ? "required" : "preferred"
       };
-    })
+    }),
+    // Issue #858: cadena de failover opt-in (#838), editable como lista separada
+    // por comas igual que los modelos de una ruta.
+    fallbackOrder: Array.isArray(router.fallbackOrder) ? router.fallbackOrder.join(", ") : ""
   };
   // Issue #746: la edición no debe perder la prioridad que dan los botones ▲/▼.
   if (Number.isSafeInteger(router.priority)) copy.priority = router.priority;
@@ -37,7 +40,7 @@ function cloneRouterForEditor(router) {
 
 function renderRouterEditor(router) {
   routerEditorDraft = router ? cloneRouterForEditor(router) : (routerEditorDraft || {
-    name: "", displayName: "", description: "", switching: "manual", routes: [blankRouterRoute()]
+    name: "", displayName: "", description: "", switching: "manual", fallbackOrder: "", routes: [blankRouterRoute()]
   });
   var draft = routerEditorDraft;
   var host = clear("routerEditor");
@@ -72,6 +75,17 @@ function renderRouterEditor(router) {
   host.append(el("label", { className: "meter", style: { gridTemplateColumns: "120px minmax(0, 1fr)" } }, [
     el("span", { className: "tiny muted", textContent: L("Modo de cambio", "Switching mode") }),
     switching
+  ]));
+
+  // Issue #858: failover opt-in (#838). Vacío = sin failover. Los ids se validan
+  // contra el catálogo en el guardado (400 pins-unconfirmed con el motivo).
+  host.append(el("label", { className: "meter", style: { gridTemplateColumns: "120px minmax(0, 1fr)" } }, [
+    el("span", { className: "tiny muted", textContent: L("Failover (alternos)", "Failover (alternates)") }),
+    el("input", {
+      type: "text", value: draft.fallbackOrder || "",
+      placeholder: L("ids de modelo separados por coma; vacío = sin failover", "comma-separated model ids; empty = no failover"),
+      oninput: function (event) { draft.fallbackOrder = event.target.value; }
+    })
   ]));
 
   var routesHost = el("div", {});
@@ -150,6 +164,12 @@ async function doSaveRouter(originalName) {
   if (draft.description && draft.description.trim()) doc.description = draft.description.trim();
   // Issue #746: conserva la prioridad del reorder para que editar no la pierda.
   if (Number.isSafeInteger(draft.priority) && draft.priority >= 0) doc.priority = draft.priority;
+  // Issue #858: el failover opt-in (#838) viaja en el guardado; sin ids no se
+  // envía la clave, así que el default sigue siendo «sin failover». Antes el
+  // editor reconstruía el documento sin esta clave y un guardado desde la UI
+  // borraba la cadena escrita a mano.
+  var fallbackOrder = String(draft.fallbackOrder || "").split(",").map(function (m) { return m.trim(); }).filter(Boolean);
+  if (fallbackOrder.length) doc.fallbackOrder = fallbackOrder;
   doc.routes = draft.routes
     .filter(function (route) { return (route.name || "").trim(); })
     .map(function (route) {

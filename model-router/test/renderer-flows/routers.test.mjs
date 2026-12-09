@@ -19,6 +19,7 @@ import {
     seedRouter,
     serverSnapshot,
     setupLoopbackServer,
+    stubCatalog,
     teardownLoopbackServer,
     walkButtons,
 } from "./helpers.mjs";
@@ -368,4 +369,86 @@ test("el modal de importación muestra el preview diff antes de confirmar (#747)
     const after = await (await fetch(`${base()}routers`)).json();
     const stored = after.routers.find((r) => r.name === "fast-lane");
     assert.equal(stored.displayName, "Fast lane v2", "el servidor persiste el router importado");
+});
+
+// Issue #858: el editor expone fallbackOrder (failover opt-in de #838). Antes el
+// guardado desde la UI reconstruía el documento sin esa clave y borraba la
+// cadena escrita a mano. Tests posteriores a #747: solo crean routers propios.
+const FAILOVER_ROUTER = {
+    version: 1,
+    name: "failover-ui",
+    switching: "manual",
+    routes: [{ name: "cheap-docs", models: ["custom/flash"], effort: "low" }],
+    fallbackOrder: ["custom/think"],
+};
+
+test("editar un router conserva su fallbackOrder y lo muestra como lista en el draft (#858)", async () => {
+    await seedRouter(FAILOVER_ROUTER);
+    const payload = await (await fetch(`${base()}routers`)).json();
+    const stored = payload.routers.find((r) => r.name === "failover-ui");
+    assert.deepEqual(plain(stored.fallbackOrder), ["custom/think"], "el servidor devuelve la cadena guardada");
+    const client = mountRoutersClient({ routers: plain(payload.routers), routersRevision: payload.revision });
+    client.sandbox.renderRouterEditor(plain(stored));
+    assert.equal(client.sandbox.routerEditorDraft.fallbackOrder, "custom/think", "el draft la carga como texto separado por comas");
+    await client.doSaveRouter("failover-ui");
+    assert.equal(client.tone, "ok", client.status);
+    assert.deepEqual(plain(client.posts[0].body.fallbackOrder), ["custom/think"], "un guardado sin tocar el campo no borra la cadena");
+    const after = await (await fetch(`${base()}routers`)).json();
+    assert.deepEqual(plain(after.routers.find((r) => r.name === "failover-ui").fallbackOrder), ["custom/think"]);
+});
+
+test("el campo de failover se parte por comas, se recorta y se persiste en orden (#858)", async () => {
+    const before = await serverSnapshot();
+    const client = mountRoutersClient({ routersRevision: before.revision });
+    client.setDraft({
+        name: "failover-edit",
+        switching: "manual",
+        fallbackOrder: " custom/flash , custom/think ,, ",
+        routes: [{ name: "planning", models: "custom/plan", effort: "low" }],
+    });
+    await client.doSaveRouter();
+    assert.equal(client.tone, "ok", client.status);
+    assert.deepEqual(plain(client.posts[0].body.fallbackOrder), ["custom/flash", "custom/think"]);
+    const after = await (await fetch(`${base()}routers`)).json();
+    assert.deepEqual(plain(after.routers.find((r) => r.name === "failover-edit").fallbackOrder), ["custom/flash", "custom/think"]);
+});
+
+test("un campo de failover vacío no envía la clave: el default sigue siendo sin failover (#858)", async () => {
+    const before = await serverSnapshot();
+    const client = mountRoutersClient({ routersRevision: before.revision });
+    client.setDraft({
+        name: "failover-none",
+        switching: "manual",
+        fallbackOrder: "  ",
+        routes: [{ name: "planning", models: "custom/plan", effort: "low" }],
+    });
+    await client.doSaveRouter();
+    assert.equal(client.tone, "ok", client.status);
+    assert.equal("fallbackOrder" in client.posts[0].body, false);
+    const after = await (await fetch(`${base()}routers`)).json();
+    assert.equal("fallbackOrder" in after.routers.find((r) => r.name === "failover-none"), false);
+});
+
+test("un id de failover sin prefijo que el catálogo no confirma se rechaza con el motivo del servidor y no se escribe (#858)", async () => {
+    const before = await serverSnapshot();
+    const client = mountRoutersClient({ routersRevision: before.revision });
+    client.setDraft({
+        name: "failover-ghost",
+        switching: "manual",
+        fallbackOrder: "phantom-model",
+        routes: [{ name: "planning", models: "custom/plan", effort: "low" }],
+    });
+    // El flows harness no instala el loader del catálogo; sin él el guardado no
+    // es estricto, así que se arma solo durante este test.
+    routing.setDefaultCatalogLoader(async () => stubCatalog.providers);
+    try {
+        await client.doSaveRouter();
+    } finally {
+        routing.setDefaultCatalogLoader(null);
+    }
+    assert.equal(client.tone, "err");
+    assert.match(client.status, /fallbackOrder/);
+    const after = await serverSnapshot();
+    assert.ok(!after.names.includes("failover-ghost"), "no se escribió el router");
+    assert.equal(after.revision, before.revision, "la revisión de routers no cambia");
 });
