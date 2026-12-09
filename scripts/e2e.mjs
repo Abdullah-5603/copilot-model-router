@@ -85,6 +85,12 @@
 //      single-flight coalescing of /catalog?refresh=1 (N concurrent requests
 //      -> one upstream download, same snapshot for all, fresh reads keyed
 //      apart).
+//   31. Corrupt routing.json recovery over real HTTP (issue #861, #843
+//      follow-up): a second server booted over a truncated routing.json starts
+//      in safe mode (GET /routing 200 + no-store, defaults, no write on read),
+//      the first save quarantines the original bytes verbatim in
+//      routing.json.corrupt and leaves a valid routing.json, and the
+//      quarantine copy survives later saves.
 //
 // Domain layout (issue #430), each module exporting run(ctx) with the asserts
 // unchanged from the former single file:
@@ -108,6 +114,8 @@
 //   scripts/e2e/streaming.mjs       flows 28-30 (SSE lifecycle + catalog
 //                                   shape + refresh coalescing, #839)
 //   scripts/e2e/rate-limit.mjs      flow 24 (real 429 + Retry-After, #766)
+//   scripts/e2e/corrupt-recovery.mjs flow 31 (corrupt routing.json quarantine
+//                                   + recovery, #861)
 //   scripts/e2e/injection.mjs   flows 19-21 (pre-resolved catalog injection, #725)
 //
 // Acceptance: "npm run e2e" prints ok N/N and exits non-zero on failure. No
@@ -275,6 +283,11 @@ const { run: runRateLimit } = await import(e2eUrl("rate-limit.mjs"));
 // fetchCatalog) but never flips env or swaps the catalog loader, and it leaves
 // the routers store as it found it (its routing save is undone).
 const { run: runStreaming } = await import(e2eUrl("streaming.mjs"));
+// Issue #861: corrupt-recovery domain (flow 31), runs after streaming and
+// before injection — it boots a throwaway second server over a temporarily
+// corrupted routing.json and restores the original files byte for byte in a
+// finally, and it never flips env or swaps the catalog loader.
+const { run: runCorruptRecovery } = await import(e2eUrl("corrupt-recovery.mjs"));
 // Issue #725: catalog-injection domain (flows 19–21), runs last — like gaps'
 // flow 13 it swaps the process-wide catalog loader, so it must hold the loader
 // exclusively and nothing may run while it does.
@@ -298,6 +311,7 @@ await runMetricsHistory(ctx);
 await runMetricsLru(ctx);
 await runRateLimit(ctx);
 await runStreaming(ctx);
+await runCorruptRecovery(ctx);
 await runInjection(ctx);
 
 // ---- teardown ---------------------------------------------------------------
@@ -317,7 +331,7 @@ const cleanedUp = await removeTempDir(home);
 // never a failure, so cleanup can no longer turn a green run red.
 if (!cleanedUp && existsSync(home)) console.warn(`e2e: warning: temp home still present after cleanup: ${home}`);
 
-const total = 30;
+const total = 31;
 const passed = harness.passed();
 if (harness.failures.length) {
     console.error(`e2e: ${passed}/${total} flows pass; ${harness.failures.length} problem(s):`);

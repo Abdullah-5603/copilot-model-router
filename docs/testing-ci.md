@@ -123,14 +123,18 @@ map — with `ROUTER_METRICS_MAX_ROUTERS=3`, landing 4 routers via the bulk API
 leaves only the newest 3 buckets in `GET /routers/metrics`, an evicted router
 reappears on re-import, and touching a bucket refreshes its recency so the
 stalest one is evicted (LRU, not FIFO). Since issue #839 it carries 30 flows
-in total: flows 28-30 (`scripts/e2e/streaming.mjs`) cover the SSE lifecycle
+(31 since #861): flows 28-30 (`scripts/e2e/streaming.mjs`) cover the SSE lifecycle
 over real HTTP — connect with the Bearer token, retry/connected frames,
 heartbeat comment frames, a `routing` broadcast triggered by a real save, and
 a clean disconnect that frees the SSE slot and clears the heartbeat timer —
 plus the `GET /catalog` wire shape with `Cache-Control: no-store`, and the
 single-flight coalescing of `/catalog?refresh=1` (N concurrent requests -> one
 upstream download, every caller receives the same snapshot, and a fresh read
-runs its own flight).
+runs its own flight). Flow 31 (`scripts/e2e/corrupt-recovery.mjs`, issue #861)
+covers the #843 safe mode end to end: a server booted over a truncated
+`routing.json` starts and answers `GET /routing` with `200` + `no-store`, the
+read path writes nothing, and the first save copies the original bytes verbatim
+to `routing.json.corrupt` and leaves a valid `routing.json`.
 
 `npm run e2e:bulk` (issue #802, `scripts/e2e-bulk.mjs`) is the bulk-only
 companion: it runs the two bulk flows — the #750 export/import round-trip and
@@ -201,7 +205,7 @@ cobertura HTTP real del límite least-recently-used del map por router — con
 los 3 buckets más recientes en `GET /routers/metrics`, un router evictado
 reaparece al re-importarse, y tocar un bucket refresca su recencia para que se
 evicte el más anticuado (LRU, no FIFO). Desde la issue #839 la suite suma 30
-flujos en total: los flujos 28-30 (`scripts/e2e/streaming.mjs`) cubren el
+flujos (31 desde #861): los flujos 28-30 (`scripts/e2e/streaming.mjs`) cubren el
 ciclo SSE por HTTP real — connect con el token Bearer, frames retry/connected,
 frames de heartbeat en comentarios, un broadcast `routing` disparado por un
 guardado real y un cierre limpio que libera la plaza SSE y limpia el timer del
@@ -209,7 +213,11 @@ heartbeat — además de la forma del payload de `GET /catalog` con
 `Cache-Control: no-store`, y la coalescencia single-flight de
 `/catalog?refresh=1` (N peticiones concurrentes -> una descarga upstream, todos
 los llamantes reciben el mismo snapshot y una lectura fresh corre su propio
-vuelo).
+vuelo). El flow 31 (`scripts/e2e/corrupt-recovery.mjs`, issue #861) cubre el
+modo seguro de #843 de punta a punta: un servidor arrancado sobre un
+`routing.json` truncado arranca y responde `GET /routing` con `200` +
+`no-store`, la lectura no escribe nada, y el primer guardado copia los bytes
+originales tal cual a `routing.json.corrupt` y deja un `routing.json` válido.
 
 `npm run e2e:bulk` (issue #802, `scripts/e2e-bulk.mjs`) es el companion
 exclusivo de bulk: ejecuta los dos flujos bulk — el round-trip de
